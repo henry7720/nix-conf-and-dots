@@ -89,6 +89,8 @@
         path = "lr2w8zpp.default";
         settings = {
           "browser.urlbar.trimURLs" = false;
+          "browser.gesture.swipe.left" = "cmd_scrollLeft";
+          "browser.gestures.swipe.right" = "cmd_scrollRight";
         };
       };
     };
