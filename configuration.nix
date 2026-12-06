@@ -331,7 +331,7 @@
     printing = {
       enable = true;
       startWhenNeeded = true;
-      browsing = false;
+      browsed.enable = false;
     };
 
     # Configure keyboard map in X11
