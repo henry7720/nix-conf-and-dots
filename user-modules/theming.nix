@@ -37,14 +37,14 @@ in
     };
     gtk3 = {
       bookmarks = [
-        "file:///home/henry/Documents"
-        "file:///home/henry/Downloads"
-        "file:///home/henry/Projects"
-        "file:///home/henry/Pictures/Screenshots"
-        "file:///home/henry/nixos"
-        "file:///home/henry/Videos"
-        "file:///home/henry/Music"
-        "file:///home/henry/Documents/tOSU"
+        "file://${homeDir}/Documents"
+        "file://${homeDir}/Downloads"
+        "file://${homeDir}/Projects"
+        "file://${homeDir}/Pictures/Screenshots"
+        "file://${homeDir}/nixos"
+        "file://${homeDir}/Videos"
+        "file://${homeDir}/Music"
+        "file://${homeDir}/Documents/tOSU"
       ];
     };
   };
