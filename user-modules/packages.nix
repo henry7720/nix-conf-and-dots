@@ -18,6 +18,14 @@
     kdePackages.kclock
     kdePackages.kcharselect
     kdePackages.ark
+    (kdePackages.skanpage.override {
+      tesseractLanguages = [
+        "eng"
+        # "chi_sim"
+        # "chi_tra"
+      ]; # or null to include all languages
+    })
+
     makemkv
     pika-backup
     xournalpp

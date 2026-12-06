@@ -211,6 +211,7 @@
         thunar-volman
       ];
     };
+
     #setup for thunar by nix docs
     xfconf = {
       enable = true;
@@ -246,6 +247,9 @@
     sane = {
       enable = true;
       extraBackends = [ pkgs.sane-airscan ];
+      # disable default backend
+      disabledDefaultBackends = [ "escl" ];
+      # define more backends above for old scanners
     };
   };
 
@@ -332,6 +336,7 @@
       enable = true;
       startWhenNeeded = true;
       browsed.enable = false;
+      # define drivers = ... here for old printers
     };
 
     # Configure keyboard map in X11
