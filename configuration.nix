@@ -95,7 +95,6 @@
     earlySetup = true;
   };
 
-  networking.hostName = "nixos-yoga"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -121,8 +120,11 @@
     };
 
   };
+
   # Enable networking
   networking = {
+    hostName = "nixos-yoga"; # Define your hostname.
+
     networkmanager = {
       enable = true;
       # better backend than wpa_supplicant
