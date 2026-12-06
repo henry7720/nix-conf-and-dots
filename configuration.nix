@@ -192,6 +192,8 @@
       "wheel"
       "cdrom"
       "libvirtd"
+      "scanner"
+      "lp"
     ];
     # packages = with pkgs; [];
   };
@@ -234,9 +236,17 @@
   security.rtkit.enable = true;
   #pam.services.swaylock = {};
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = false;
+  hardware = {
+    bluetooth = {
+      enable = true;
+      powerOnBoot = false;
+    };
+
+    # enable scanning support
+    sane = {
+      enable = true;
+      extraBackends = [ pkgs.sane-airscan ];
+    };
   };
 
   systemd = {
@@ -283,8 +293,11 @@
       };
     };
 
-    # enable systemd-resolved
-    resolved.enable = true;
+    # enable systemd-resolved, disable multicastto avoid avahi conflict
+    resolved = {
+      enable = true;
+      settings.Resolve.MulticastDNS = false; # or "no" / "resolve"
+    };
 
     # Enable fwupd
     fwupd.enable = true;
@@ -316,10 +329,9 @@
     };
 
     printing = {
-      drivers = with pkgs; [
-        cups-filters
-      ];
       enable = true;
+      startWhenNeeded = true;
+      browsing = false;
     };
 
     # Configure keyboard map in X11
