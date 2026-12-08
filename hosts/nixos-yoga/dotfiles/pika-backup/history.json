@@ -1,0 +1,325 @@
+{
+  "63526fd0-49b3-47d4-9ec4-80d8bc1ea090": {
+    "config_version": 2,
+    "run": [
+      {
+        "end": "2026-12-08T18:13:49.655159842-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-06T23:00:28.797995521-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-06T00:36:32.258533222-05:00",
+        "outcome": {
+          "Completed": {
+            "stats": {
+              "archive": {
+                "duration": 139.315814,
+                "id": "02a87da2203c248915d36e3f5e4cd24cc6e2bd7faa8a2bbef1e5d79e9d60c473",
+                "name": "8b2fdd9a",
+                "stats": {
+                  "compressed_size": 117966233791,
+                  "deduplicated_size": 3437360955,
+                  "nfiles": 372457,
+                  "original_size": 141899288037
+                }
+              }
+            }
+          }
+        },
+        "messages": [],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-06T00:31:12.016164483-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-05T23:00:58.871054551-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-05T13:42:21.016313887-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-04T14:17:23.242468956-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-03T16:32:28.858583135-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-01T23:00:30.347178551-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      },
+      {
+        "end": "2026-12-01T16:56:34.172277137-05:00",
+        "outcome": {
+          "Failed": "Repository.DoesNotExist"
+        },
+        "messages": [
+          {
+            "ParsedErr": {
+              "levelname": "ERROR",
+              "name": "borg.archiver",
+              "message": "Repository /run/media/henry/Diff_Backups/backup-fedora-yoga-henry does not exist.",
+              "msgid": "Repository.DoesNotExist",
+              "context": {
+                "made_progress": false
+              }
+            }
+          }
+        ],
+        "include": [
+          ""
+        ],
+        "exclude": [
+          "Caches",
+          "Trash",
+          "FlatpakApps",
+          "VmsContainers"
+        ]
+      }
+    ],
+    "running": null,
+    "browsing": null,
+    "last_completed": {
+      "end": "2026-12-06T00:36:32.258533222-05:00",
+      "outcome": {
+        "Completed": {
+          "stats": {
+            "archive": {
+              "duration": 139.315814,
+              "id": "02a87da2203c248915d36e3f5e4cd24cc6e2bd7faa8a2bbef1e5d79e9d60c473",
+              "name": "8b2fdd9a",
+              "stats": {
+                "compressed_size": 117966233791,
+                "deduplicated_size": 3437360955,
+                "nfiles": 372457,
+                "original_size": 141899288037
+              }
+            }
+          }
+        }
+      },
+      "messages": [],
+      "include": [
+        ""
+      ],
+      "exclude": [
+        "Caches",
+        "Trash",
+        "FlatpakApps",
+        "VmsContainers"
+      ]
+    },
+    "last_check": null,
+    "suggested_exclude": {
+      "PermissionDenied": []
+    }
+  }
+}
