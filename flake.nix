@@ -35,7 +35,7 @@
         nixos-yoga = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            ./configuration.nix
+            ./hosts/nixos-yoga/configuration.nix
 
             lanzaboote.nixosModules.lanzaboote
 
@@ -46,7 +46,7 @@
                 backupFileExtension = "backup";
                 useUserPackages = true;
                 extraSpecialArgs = { inherit inputs; };
-                users.henry = ./home.nix;
+                users.henry = ./hosts/nixos-yoga/home.nix;
                 # sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
               };
             }
