@@ -1,10 +1,15 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  osConfig ? null,
+  ...
+}:
 
 let
   homeDir = config.home.homeDirectory;
-  fullDotfilesDir = "${homeDir}/nixos/dotfiles";
+  hostName = osConfig.networking.hostName or config.networking.hostName;
+  fullDotfilesDir = "${homeDir}/nixos/hosts/${hostName}/dotfiles";
   symlink = config.lib.file.mkOutOfStoreSymlink;
-  scriptsDir = "${homeDir}/Documents/Scripts";
 in
 {
   services = {
@@ -34,7 +39,7 @@ in
       enable = true;
       settings = {
         main = {
-          icon-theme = "oxygen";
+          icon-theme = "Papirus-Dark";
           width = 40;
           # tabs = 8;
           horizontal-pad = 8;

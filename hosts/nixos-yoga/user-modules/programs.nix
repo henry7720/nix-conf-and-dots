@@ -1,5 +1,8 @@
-{ config, pkgs, ... }:
+{ config, pkgs, osConfig ? null, ... }:
 
+let
+  hostName = osConfig.networking.hostName or config.networking.hostName;
+in
 {
   programs = {
     kitty = {
@@ -30,15 +33,15 @@
         vim = "hx";
 
         # low-risk changes only
-        up-live = "nixos-rebuild switch --flake ~/nixos#nixos-yoga --sudo";
+        up-live = "nixos-rebuild switch --flake ~/nixos#${hostName} --sudo";
 
         # Update flakes for actual updates
         # Test build to see if it builds!
-        up-flake = "(cd ~/nixos && nix flake update && nixos-rebuild boot --flake .#nixos-yoga --sudo)";
+        up-flake = "(cd ~/nixos && nix flake update && nixos-rebuild boot --flake .#${hostName} --sudo)";
 
         # Higher risk changes: install as the next boot entry without touching the running system
         # if it doesn't boot you lose nothing
-        up-boot = "nixos-rebuild boot --flake ~/nixos#nixos-yoga --sudo";
+        up-boot = "nixos-rebuild boot --flake ~/nixos#${hostName} --sudo";
 
         # Firmware (BIOS/EC) updates, which don't come from nixpkgs
         up-fw = "fwupdmgr refresh && fwupdmgr update";
