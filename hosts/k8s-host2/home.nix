@@ -10,8 +10,8 @@
   ];
 
   home = {
-    username = "host1";
-    homeDirectory = "/home/host1";
+    username = "host2";
+    homeDirectory = "/home/host2";
     stateVersion = "26.11";
 
     # sessionPath = [
