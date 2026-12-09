@@ -56,7 +56,7 @@
         k8s-host1 = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
-            ./hosts/kube-host1/configuration.nix
+            ./hosts/k8s-host1/configuration.nix
 
             home-manager.nixosModules.home-manager
             {
@@ -64,8 +64,7 @@
                 useGlobalPkgs = true;
                 backupFileExtension = "backup";
                 useUserPackages = true;
-                extraSpecialArgs = { inherit inputs; };
-                users.host1 = ./hosts/kube-host1/home.nix;
+                users.host1 = ./hosts/k8s-host1/home.nix;
               };
             }
           ];
