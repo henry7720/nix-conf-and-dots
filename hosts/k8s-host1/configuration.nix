@@ -37,6 +37,7 @@
 
     networkmanager = {
       enable = true;
+      wifi.powersave = false;
       # better backend than wpa_supplicant
       #wifi.backend = "iwd";
     };
