@@ -5,14 +5,12 @@
 }:
 
 {
-  boot = {
-    # zram swap recommendations arch wiki
-    kernel.sysctl = {
-      "vm.swappiness" = 180;
-      "vm.watermark_boost_factor" = 0;
-      "vm.watermark_scale_factor" = 125;
-      "vm.page-cluster" = 0;
-    };
+  # zram swap recommendations arch wiki
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+    "vm.page-cluster" = 0;
   };
 
   console = {
@@ -51,16 +49,9 @@
   # setup zram, defaults 50% memory and zstd are good
   zramSwap.enable = true;
 
-  services = {
-    tailscale.enable = true;
-  };
+  systemd.oomd.enable = true;
 
-  systemd.services = {
-    oomd.enable = true;
-
-    # annoying wait
-    NetworkManager-wait-online.enable = lib.mkForce false;
-  };
+  services.tailscale.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 }

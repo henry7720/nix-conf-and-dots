@@ -62,13 +62,6 @@ in
       };
     };
 
-    # enable bash integration
-    direnv = {
-      enable = true;
-      enableBashIntegration = true;
-      nix-direnv.enable = true;
-    };
-
     btop.enable = true;
   };
 }

@@ -46,6 +46,13 @@
 
     vscodium.enable = true;
 
+    # enable bash integration
+    direnv = {
+      enable = true;
+      enableBashIntegration = true;
+      nix-direnv.enable = true;
+    };
+
     anki.enable = true;
 
     chromium = {

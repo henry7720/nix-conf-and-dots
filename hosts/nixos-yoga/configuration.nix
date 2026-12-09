@@ -3,10 +3,8 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
-  config,
   pkgs,
   lib,
-  inputs,
   ...
 }:
 
@@ -229,6 +227,9 @@
         # Force 80% charge limit
         script = "echo Long_Life > /sys/class/power_supply/BAT0/charge_types";
       };
+
+      # annoying wait
+      NetworkManager-wait-online.enable = lib.mkForce false;
     };
   };
 
