@@ -1,6 +1,13 @@
 { ... }:
 
 {
+
+  # TODO: secrets management for token
+
+  # for now, initial node gets, saved in password manager
+  #   head -c 32 /dev/urandom | base64 | sudo tee /etc/rancher/k3s/token >
+  # /dev/null
+  # sudo chmod 600 /etc/rancher/k3s/token
   services = {
     k3s = {
       enable = true;
