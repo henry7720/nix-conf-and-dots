@@ -15,15 +15,19 @@
   ];
 
   # Use the systemd-boot EFI boot loader.
-  boot.loader = {
-    systemd-boot = {
-      enable = true;
-      configurationLimit = 20;
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 20;
+      };
+
+      efi = {
+        canTouchEfiVariables = true;
+      };
     };
 
-    efi = {
-      canTouchEfiVariables = true;
-    };
+    initrd.kernelModules = [ "i915" ];
   };
 
   # Enable networking
