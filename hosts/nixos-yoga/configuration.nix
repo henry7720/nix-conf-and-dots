@@ -24,6 +24,10 @@
   };
   # NO SSHing
   services.tailscale.extraSetFlags = lib.mkForce [ "--ssh=false" ];
+  # ADDED SO SERVICE RESOLVES
+  networking.hosts = {
+    "192.168.1.223" = [ "nginx.lan" ];
+  };
   # REMOVE ABOVE WHEN NEW COMPUTERS HAD
 
   # Use the systemd-boot EFI boot loader, but override with lanzaboote.
