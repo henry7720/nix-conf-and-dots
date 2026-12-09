@@ -1,4 +1,9 @@
-{ config, pkgs, osConfig ? null, ... }:
+{
+  config,
+  pkgs,
+  osConfig ? null,
+  ...
+}:
 
 let
   hostName = osConfig.networking.hostName or config.networking.hostName;
@@ -93,7 +98,7 @@ in
         settings = {
           "browser.urlbar.trimURLs" = false;
           "browser.gesture.swipe.left" = "cmd_scrollLeft";
-          "browser.gestures.swipe.right" = "cmd_scrollRight";
+          "browser.gesture.swipe.right" = "cmd_scrollRight";
         };
       };
     };
