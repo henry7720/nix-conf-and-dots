@@ -23,7 +23,8 @@
   networking.firewall = {
     enable = true;
     trustedInterfaces = [
-      "tailscale0"
+      # unnecessary since we connect over LAN:
+      # "tailscale0"
       "cni0"
       "flannel.1"
     ];

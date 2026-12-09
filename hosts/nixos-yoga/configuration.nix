@@ -13,7 +13,18 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../shared-modules/common.nix
+    # ADD k3s TEMPORARY BELOW:
+    ../../share-modules/servers/k3s/common.nix
   ];
+
+  # ADD FOR GETTING HOOKED INTO k3s TEMPORARY
+  services.k3s = {
+    # made ip reservation
+    serverAddr = "https://192.168.1.223:6443"; # use serverAddr
+  };
+  # NO SSHing
+  services.tailscale.extraSetFlags = lib.mkForce [ "--ssh=false" ];
+  # REMOVE ABOVE WHEN NEW COMPUTERS HAD
 
   # Use the systemd-boot EFI boot loader, but override with lanzaboote.
   boot = {
