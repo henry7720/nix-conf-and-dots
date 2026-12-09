@@ -14,6 +14,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../shared-modules/common.nix
   ];
 
   # Use the systemd-boot EFI boot loader, but override with lanzaboote.
@@ -61,14 +62,6 @@
       # for nixos blu-ray ripping:
       "sg"
     ];
-
-    # zram swap recommendations arch wiki
-    kernel.sysctl = {
-      "vm.swappiness" = 180;
-      "vm.watermark_boost_factor" = 0;
-      "vm.watermark_scale_factor" = 125;
-      "vm.page-cluster" = 0;
-    };
   };
 
   # enable btrfs performance settings, especially compression
@@ -89,37 +82,11 @@
     ];
   };
 
-  console = {
-    packages = with pkgs; [ spleen ];
-    font = "spleen-12x24";
-    earlySetup = true;
-  };
-
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  nix = {
-    channel.enable = false; # optional
-    registry.nixpkgs.flake = inputs.nixpkgs;
-
-    settings = {
-      auto-optimise-store = true;
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-    };
-
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
-    };
-
-  };
 
   # Enable networking
   networking = {
@@ -137,17 +104,13 @@
     # explicitly enable firewall, even though it's default
     firewall.enable = true;
   };
-  # Set your time zone.
-  time.timeZone = "America/New_York";
 
   # Select internationalisation properties.
   i18n = {
-    defaultLocale = "en_US.UTF-8";
     extraLocales = [
       "zh_TW.UTF-8/UTF-8"
       "zh_CN.UTF-8/UTF-8"
     ];
-
     # not necessary, but use to override if ever desired
     # extraLocaleSettings = {
     #   LC_ADDRESS = "en_US.UTF-8";
@@ -223,9 +186,6 @@
     virt-manager.enable = true;
     dconf.enable = true;
     k3b.enable = true;
-
-    # external binary compatibility
-    nix-ld.enable = true;
   };
 
   virtualisation = {
@@ -269,25 +229,14 @@
         # Force 80% charge limit
         script = "echo Long_Life > /sys/class/power_supply/BAT0/charge_types";
       };
-
-      # annoying wait
-      NetworkManager-wait-online.enable = lib.mkForce false;
     };
-
-    oomd.enable = true;
   };
-
-  # setup zram, defaults 50% memory and zstd are good
-  zramSwap.enable = true;
 
   services = {
     tuned = {
       enable = true;
       ppdSupport = true;
     };
-
-    # good for SSDs
-    fstrim.enable = true;
 
     greetd = {
       enable = true;
@@ -306,9 +255,6 @@
       settings.Resolve.MulticastDNS = false; # or "no" / "resolve"
     };
 
-    # Enable fwupd
-    fwupd.enable = true;
-
     # match niri's default
     gnome.gnome-keyring.enable = true;
 
@@ -323,7 +269,9 @@
 
     upower.enable = true;
 
-    tailscale.enable = true;
+    fstrim.enable = true;
+
+    fwupd.enable = true;
 
     ipp-usb.enable = true;
     #sudo firintd-enroll henry
@@ -366,9 +314,6 @@
       fileSystems = [ "/" ];
     };
   };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   environment = {
     systemPackages = with pkgs; [

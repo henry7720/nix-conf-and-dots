@@ -14,9 +14,10 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ../../shared-modules/common.nix
   ];
 
-  # Use the systemd-boot EFI boot loader, but override with lanzaboote.
+  # Use the systemd-boot EFI boot loader.
   boot = {
     loader = {
       systemd-boot = {
@@ -38,20 +39,6 @@
 
     #default old version
     kernelPackages = pkgs.linuxPackages;
-
-    # zram swap recommendations arch wiki
-    kernel.sysctl = {
-      "vm.swappiness" = 180;
-      "vm.watermark_boost_factor" = 0;
-      "vm.watermark_scale_factor" = 125;
-      "vm.page-cluster" = 0;
-    };
-  };
-
-  console = {
-    packages = with pkgs; [ spleen ];
-    font = "spleen-12x24";
-    earlySetup = true;
   };
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -59,26 +46,6 @@
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  nix = {
-    channel.enable = false; # optional
-    registry.nixpkgs.flake = inputs.nixpkgs;
-
-    settings = {
-      auto-optimise-store = true;
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-    };
-
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 30d";
-    };
-
-  };
 
   # Enable networking
   networking = {
@@ -101,31 +68,6 @@
     };
   };
 
-  # Set your time zone.
-  time.timeZone = "America/New_York";
-
-  # Select internationalisation properties.
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-    extraLocales = [
-      "zh_TW.UTF-8/UTF-8"
-      "zh_CN.UTF-8/UTF-8"
-    ];
-
-    # not necessary, but use to override if ever desired
-    # extraLocaleSettings = {
-    #   LC_ADDRESS = "en_US.UTF-8";
-    #   LC_IDENTIFICATION = "en_US.UTF-8";
-    #   LC_MEASUREMENT = "en_US.UTF-8";
-    #   LC_MONETARY = "en_US.UTF-8";
-    #   LC_NAME = "en_US.UTF-8";
-    #   LC_NUMERIC = "en_US.UTF-8";
-    #   LC_PAPER = "en_US.UTF-8";
-    #   LC_TELEPHONE = "en_US.UTF-8";
-    #   LC_TIME = "en_US.UTF-8";
-    # };
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."host1" = {
     isNormalUser = true;
@@ -137,33 +79,12 @@
     # packages = with pkgs; [];
   };
 
-  programs = {
-    # external binary compatibility
-    nix-ld.enable = true;
-  };
-
   # virtualisation = {
   #   podman = {
   #     enable = true;
   #     dockerCompat = true;
   #   };
   # };
-
-  # setup zram, defaults 50% memory and zstd are good
-  zramSwap.enable = true;
-
-  services = {
-    # good for SSDs
-    fstrim.enable = true;
-
-    # Enable fwupd
-    fwupd.enable = true;
-
-    tailscale.enable = true;
-  };
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
 
   # environment = {
   #   systemPackages = with pkgs; [
