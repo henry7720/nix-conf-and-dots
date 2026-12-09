@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     ../../shared-modules/common.nix
     ../../shared-modules/servers/common.nix
+    ../../shared-modules/servers/laptop.nix
     ../../shared-modules/servers/k3s/common.nix
   ];
 
