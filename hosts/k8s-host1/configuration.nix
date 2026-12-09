@@ -2,50 +2,29 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{
-  config,
-  pkgs,
-  lib,
-  inputs,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../shared-modules/common.nix
+    ../../shared-modules/servers/common.nix
+    ../../shared-modules/servers/k3s/common.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
-  boot = {
-    loader = {
-      systemd-boot = {
-        enable = true;
-        configurationLimit = 20;
-      };
-
-      efi = {
-        canTouchEfiVariables = true;
-        efiSysMountPoint = "/boot";
-      };
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 20;
     };
 
-    # Use latest kernel
-    # kernelPackages = pkgs.linuxPackages_latest;
-
-    # keep LTS fallback if i ever want both
-    # specialisation.lts-kernel.configuration.boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
-
-    #default old version
-    kernelPackages = pkgs.linuxPackages;
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot";
+    };
   };
-
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
   networking = {
@@ -56,16 +35,11 @@
       # better backend than wpa_supplicant
       #wifi.backend = "iwd";
     };
+  };
 
-    # explicitly enable firewall, even though it's default
-    firewall = {
-      enable = true;
-      allowedTCPPorts = [ 6443 ]; # apiserver
-      extraCommands = ''
-        iptables -A nixos-fw -s 10.42.0.0/16 -j ACCEPT # pods
-        iptables -A nixos-fw -s 10.43.0.0/16 -j ACCEPT # services
-      '';
-    };
+  services.k3s = {
+    clusterInit = true; # 1st server initializes embedded etcd HA; other servers use serverAddr
+    tokenFile = "/etc/rancher/k3s/token";
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

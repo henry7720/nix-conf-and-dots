@@ -1,11 +1,12 @@
-{ config, pkgs, ... }:
+{ ... }:
 
 {
   imports = [
     #   ./user-modules/packages.nix
     #   ./user-modules/theming.nix
     #   ./user-modules/desktop.nix
-    ./programs.nix
+    ../../shared-modules/servers/packages.nix
+    ../../shared-modules/programs.nix
   ];
 
   home = {
