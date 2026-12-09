@@ -13,6 +13,7 @@
       enable = true;
       role = "server";
       gracefulNodeShutdown.enable = true;
+      tokenFile = "/etc/rancher/k3s/token";
     };
 
     tailscale.extraSetFlags = [ "--ssh" ];

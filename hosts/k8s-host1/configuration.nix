@@ -44,7 +44,6 @@
 
   services.k3s = {
     clusterInit = true; # 1st server initializes embedded etcd HA; other servers use serverAddr
-    tokenFile = "/etc/rancher/k3s/token";
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
