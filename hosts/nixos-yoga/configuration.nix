@@ -291,14 +291,6 @@
       # define drivers = ... here for old printers
     };
 
-    # Configure keyboard map in X11
-    xserver.xkb = {
-      layout = "us";
-      variant = "";
-    };
-
-    pulseaudio.enable = false;
-
     pipewire = {
       enable = true;
       alsa.enable = true;
