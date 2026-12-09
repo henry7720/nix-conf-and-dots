@@ -14,7 +14,7 @@
     ./hardware-configuration.nix
     ../../shared-modules/common.nix
     # ADD k3s TEMPORARY BELOW:
-    ../../share-modules/servers/k3s/common.nix
+    ../../shared-modules/servers/k3s/common.nix
   ];
 
   # ADD FOR GETTING HOOKED INTO k3s TEMPORARY
