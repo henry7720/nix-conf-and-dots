@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 {
 
@@ -11,7 +11,7 @@
   services = {
     k3s = {
       enable = true;
-      role = "server";
+      role = lib.mkDefault "server";
       gracefulNodeShutdown.enable = true;
       tokenFile = "/etc/rancher/k3s/token";
     };
