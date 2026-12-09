@@ -21,6 +21,8 @@
   services.k3s = {
     # made ip reservation
     serverAddr = "https://192.168.1.223:6443"; # use serverAddr
+    # override to be an agent
+    role = "agent";
   };
   # NO SSHing
   services.tailscale.extraSetFlags = lib.mkForce [ "--ssh=false" ];
