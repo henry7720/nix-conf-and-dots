@@ -27,6 +27,7 @@
       };
     };
 
+    # needed to prevent consolefont from getting unset on boot
     initrd.kernelModules = [ "i915" ];
   };
 
