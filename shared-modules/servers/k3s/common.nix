@@ -29,6 +29,8 @@
       "flannel.1"
     ];
     allowedTCPPorts = [
+      80 # ingress HTTP
+      443 # ingress HTTPS
       2379 # etcd client
       2380 # etcd peer
       6443 # apiserver
