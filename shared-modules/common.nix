@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  lib,
   ...
 }:
 
@@ -21,7 +22,7 @@
 
   nix = {
     channel.enable = false;
-    registry.nixpkgs.flake = inputs.nixpkgs;
+    registry.nixpkgs.flake = lib.mkDefault inputs.nixpkgs;
 
     settings = {
       auto-optimise-store = true;

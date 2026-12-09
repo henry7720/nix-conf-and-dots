@@ -7,6 +7,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+
     # nix-flatpak.url = "github:gmodena/nix-flatpak?ref=latest";
 
     lanzaboote = {
@@ -18,14 +20,21 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    home-manager-stable = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      nixpkgs-stable,
       lanzaboote,
       home-manager,
+      home-manager-stable,
       #nix-flatpak,
       ...
     }@inputs:
@@ -53,12 +62,12 @@
           ];
         };
 
-        k8s-host1 = nixpkgs.lib.nixosSystem {
+        k8s-host1 = nixpkgs-stable.lib.nixosSystem {
           specialArgs = { inherit inputs; };
           modules = [
             ./hosts/k8s-host1/configuration.nix
 
-            home-manager.nixosModules.home-manager
+            home-manager-stable.nixosModules.home-manager
             {
               home-manager = {
                 useGlobalPkgs = true;

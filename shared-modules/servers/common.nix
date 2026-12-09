@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   # Use latest kernel
@@ -11,4 +11,6 @@
   boot.kernelPackages = pkgs.linuxPackages;
 
   services.tailscale.openFirewall = true;
+
+  nix.registry.nixpkgs.flake = inputs.nixpkgs-stable;
 }
