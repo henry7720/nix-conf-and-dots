@@ -26,6 +26,11 @@ in
         default-timeout = 10000;
       };
     };
+
+    wl-clip-persist = {
+      enable = true;
+      clipboardType = "regular"; # Avoids primary-selection quirks in Firefox/editors
+    };
   };
 
   programs = {
