@@ -52,9 +52,9 @@
             {
               home-manager = {
                 useGlobalPkgs = true;
-                backupFileExtension = "backup";
+                backupFileExtension = "bak";
                 useUserPackages = true;
-                extraSpecialArgs = { inherit inputs; };
+                # extraSpecialArgs = { inherit inputs; };
                 users.henry = ./hosts/nixos-yoga/home.nix;
                 # sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
               };
@@ -71,9 +71,26 @@
             {
               home-manager = {
                 useGlobalPkgs = true;
-                backupFileExtension = "backup";
+                backupFileExtension = "bak";
                 useUserPackages = true;
                 users.host1 = ./hosts/k8s-host1/home.nix;
+              };
+            }
+          ];
+        };
+
+        k8s-host3 = nixpkgs-stable.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/k8s-host3/configuration.nix
+
+            home-manager-stable.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                backupFileExtension = "bak";
+                useUserPackages = true;
+                users.host3 = ./hosts/k8s-host3/home.nix;
               };
             }
           ];
