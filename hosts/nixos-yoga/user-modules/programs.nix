@@ -53,7 +53,8 @@
       nix-direnv.enable = true;
     };
 
-    anki.enable = true;
+    # temp disable for failing system build
+    # anki.enable = true;
 
     chromium = {
       enable = true;
