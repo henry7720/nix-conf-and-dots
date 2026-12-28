@@ -53,11 +53,13 @@
     description = "ASUS";
     extraGroups = [
       "wheel"
+      # FOR ETHERNET REMOVE THE NETWORKMANAGER GROUP
       "networkmanager"
     ];
     # packages = with pkgs; [];
   };
 
+  # FOR ETHERNET BELOW:
   #   # Enable networking
   # networking = {
   #   hostName = "k8s-host3"; # Define your hostname.
@@ -68,21 +70,7 @@
 
   # # allows first connection to bite
   # systemd.network.wait-online.anyInterface = true;
-
-  # services.k3s = {
-  #   # made ip reservation
-  #   serverAddr = "https://192.168.1.223:6443"; # use serverAddr
-  # };
-
-  # # Define a user account. Don't forget to set a password with ‘passwd’.
-  # users.users."host2" = {
-  #   isNormalUser = true;
-  #   description = "HP Elitebook 8560p";
-  #   extraGroups = [
-  #     "wheel"
-  #   ];
-  #   # packages = with pkgs; [];
-  # };
+  # FOR ETHERNET ABOVE
 
   # virtualisation = {
   #   podman = {
