@@ -44,7 +44,7 @@
   };
 
   services.k3s = {
-    clusterInit = true; # 1st server initializes embedded etcd HA; other servers use serverAddr
+    serverAddr = "https://192.168.1.254:6443"; # use serverAddr
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.

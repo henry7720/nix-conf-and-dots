@@ -20,10 +20,9 @@
   # ADD FOR GETTING HOOKED INTO k3s TEMPORARY
   services.k3s = {
     # made ip reservation
-    serverAddr = "https://192.168.1.223:6443"; # use serverAddr
-    # override to be an agent
-    role = "agent";
+    serverAddr = "https://192.168.1.254:6443"; # use serverAddr
   };
+
   # NO SSHing
   services.tailscale.extraSetFlags = lib.mkForce [ "--ssh=false" ];
   # ADDED SO SERVICE RESOLVES
