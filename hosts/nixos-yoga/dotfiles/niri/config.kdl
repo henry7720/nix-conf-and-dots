@@ -388,7 +388,7 @@ window-rule {
 // Force firefox default fullscreen
 window-rule {
     // use ^(firefox|other-app-here) when wanting more to do this by default
-    match app-id=r#"^(firefox|org\.mozilla\.firefox|brave-browser)$"#
+    match app-id=r#"^(firefox|org\.mozilla\.firefox|chromium-browser|brave-browser)$"#
     exclude title="^Picture-in-Picture$"
     open-maximized-to-edges true
 }
@@ -397,7 +397,7 @@ window-rule {
     match app-id=r#"kitty$"#
     background-effect {
         blur true
-	xray true
+	    xray true
     }
 }
 
@@ -417,10 +417,10 @@ window-rule {
 }
 
 // Solve lxqt-polkit-auth required timeout oddity
-window-rule {
-   match app-id=r#"lxqt-policykit-agent$"# title="^Authentication Required$"
-   open-floating true
-}
+// window-rule {
+//   match app-id=r#"lxqt-policykit-agent$"# title="^Authentication Required$"
+//   open-floating true
+// }
 
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
