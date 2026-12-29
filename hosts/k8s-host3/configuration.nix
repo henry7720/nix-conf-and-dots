@@ -28,7 +28,7 @@
     };
 
     # needed to prevent consolefont from getting unset on boot
-    initrd.kernelModules = [ "i915" ];
+    #initrd.kernelModules = [ "i915" ];
   };
 
   # Enable networking
@@ -59,7 +59,10 @@
     # packages = with pkgs; [];
   };
 
-  console.font = lib.mkDefault "spleen-32x64";
+  console = {
+    font = "spleen-32x64";
+    earlySetup = true;
+  };
 
   # FOR ETHERNET BELOW:
   #   # Enable networking
