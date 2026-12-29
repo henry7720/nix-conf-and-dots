@@ -45,7 +45,7 @@
 
   services.k3s = {
     # made ip reservation
-    serverAddr = "https://192.168.1.223:6443"; # use serverAddr
+    serverAddr = "https://192.168.1.254:6443"; # use serverAddr
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
