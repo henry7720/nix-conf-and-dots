@@ -59,6 +59,8 @@
     # packages = with pkgs; [];
   };
 
+  console.font = lib.mkDefault "spleen-32x64";
+
   # FOR ETHERNET BELOW:
   #   # Enable networking
   # networking = {

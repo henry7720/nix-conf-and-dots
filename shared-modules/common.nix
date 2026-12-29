@@ -16,7 +16,7 @@
 
   console = {
     packages = with pkgs; [ spleen ];
-    font = "spleen-12x24";
+    font = lib.mkDefault "spleen-12x24";
     earlySetup = true;
   };
 
