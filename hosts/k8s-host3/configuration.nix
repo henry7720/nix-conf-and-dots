@@ -61,7 +61,7 @@
 
   console = {
     font = "spleen-32x64";
-    earlySetup = true;
+    earlySetup = false;
   };
 
   # FOR ETHERNET BELOW:
