@@ -27,7 +27,7 @@
   services.tailscale.extraSetFlags = lib.mkForce [ "--ssh=false" ];
   # ADDED SO SERVICE RESOLVES
   networking.hosts = {
-    "192.168.1.223" = [ "nginx.lan" ];
+    "192.168.1.254" = [ "nginx.lan" ];
   };
   # REMOVE ABOVE WHEN NEW COMPUTERS HAD
 

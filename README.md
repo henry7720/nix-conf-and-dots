@@ -1,6 +1,6 @@
 # NixOS Configuration + Dot Files
 
-Enclosed in this repo are my configurations for my [`NixOS`](https://nixos.org/) machines (`nixos-yoga` and `k8s-host1`), Infrastructure-as-Code-managed via a unified Flake architecture ([`flake.nix`](flake.nix)). It combines system-level NixOS configurations, shared cross-host modules ([`shared-modules/`](shared-modules/)), and user-space Home Manager modules, with version-locking a la [`flake.lock`](flake.lock) and an aligned [`nixpkgs`](https://github.com/NixOS/nixpkgs) input (`nixos-unstable` via `inputs.nixpkgs.follows`) across all dependencies to prevent evaluation drift and ensure single-source reproducibility.
+Enclosed in this repo are my configurations for my [`NixOS`](https://nixos.org/) machines (`nixos-yoga`, `k8s-host3`, `k8s-host1`), Infrastructure-as-Code-managed via a unified Flake architecture ([`flake.nix`](flake.nix)). It combines system-level NixOS configurations, shared cross-host modules ([`shared-modules/`](shared-modules/)), and user-space Home Manager modules, with version-locking a la [`flake.lock`](flake.lock) and [`nixpkgs`](https://github.com/NixOS/nixpkgs) inputs (`nixos-unstable` via `inputs.nixpkgs.follows`) across all dependencies to prevent evaluation drift and ensure single-source reproducibility.
 
 UEFI Secure Boot is implemented on `nixos-yoga` with custom keys generated via `sbctl` and by replacing standard `systemd-boot` (`lib.mkForce false`) with the [`lanzaboote`](https://github.com/nix-community/lanzaboote) module for signed UKI/boot generation management (while server hosts like `k8s-host1` use standard `systemd-boot`). [`nix-flatpak`](https://github.com/gmodena/nix-flatpak) is also stubbed out (currently commented out) in [`flake.nix`](flake.nix) for optional declarative Flatpak management.
 
@@ -20,11 +20,13 @@ Configurations are split between reusable modules under [`shared-modules/`](shar
 * **[`shared-modules/servers/`](shared-modules/servers/):** Server-only shared modules:
   * **[`servers/common.nix`](shared-modules/servers/common.nix):** Sets `boot.kernelPackages = pkgs.linuxPackages` and opens the Tailscale UDP port (`openFirewall = true`).
   * **[`servers/packages.nix`](shared-modules/servers/packages.nix):** Shared Home Manager server packages (`curl`).
-  * **[`servers/k3s/common.nix`](shared-modules/servers/k3s/common.nix):** Shared K3s HA server settings (`services.k3s` with `role = "server"` and `gracefulNodeShutdown.enable = true`), Tailscale SSH (`extraSetFlags = [ "--ssh" ]`), and NixOS firewall rules (API `6443`, etcd `2379`–`2380`, kubelet `10250`, Flannel VXLAN/WireGuard UDP ports, trusted `tailscale0`/`cni0`/`flannel.1` interfaces, and pod/service CIDRs `10.42.0.0/16` & `10.43.0.0/16`).
+  * **[`servers/k3s/common.nix`](shared-modules/servers/k3s/common.nix):** Shared K3s HA server settings (`services.k3s` with `role = "server"` and `gracefulNodeShutdown.enable = true`), Tailscale SSH (`extraSetFlags = [ "--ssh" ]`), and NixOS firewall rules (API `6443`, etcd `2379`–`2380`, kubelet `10250`, Flannel VXLAN/WireGuard UDP ports, trusted `cni0`/`flannel.1` interfaces, and pod/service CIDRs `10.42.0.0/16` & `10.43.0.0/16`).
 
 * **[`hosts/nixos-yoga/`](hosts/nixos-yoga/):** Primary workstation/laptop (`configuration.nix`, `hardware-configuration.nix`, `home.nix`, `user-modules/`, and `dotfiles/`).
 
-* **[`hosts/k8s-host1/`](hosts/k8s-host1/):** First K3s HA bootstrap server (`configuration.nix` with `clusterInit = true`, `tokenFile`, `systemd-boot`, and `home.nix` importing the shared CLI and server packages).
+* **[`hosts/k8s-host1/`](hosts/k8s-host1/):** Additional K3s HA server (`configuration.nix` with `serverAddr`, `tokenFile`, `systemd-boot`, and `home.nix` importing the shared CLI and server packages).
+
+* **[`hosts/k8s-host3/`](hosts/k8s-host3/):** First K3s HA bootstrap server (`configuration.nix` with `clusterInit = true`, `tokenFile`, `systemd-boot`, and `home.nix` importing the shared CLI and server packages).
 
 
 ## System Architecture (`nixos-yoga`)
@@ -76,7 +78,7 @@ There is more not described above and plenty more work to be done. Meanwhile, th
 
 * **Fcitx5 ([`dotfiles/fcitx5/`](hosts/nixos-yoga/dotfiles/fcitx5/)):** Pinyin and Traditional/Simplified Chinese (`chttrans` via OpenCC) input method profiles, custom input-method toggle key of (`Caps_Lock`) matching mainland Chinese conventions (default function overridden in Niri), and `Noto Sans CJK TC` candidate rendering.
 
-* **Bonus - Quasi-Declarative Distrobox ([`dotfiles/arch-dev/arch-dev.ini`](hosts/nixos-yoga/dotfiles/arch-dev/arch-dev.ini)):** A Podman-backed `distrobox-assemble` manifest (`quay.io/toolbx/arch-toolbox:latest`) that provisions an `arch-dev` build container with its own dedicated home directory (`~/arch-dev`). On creation, it automatically installs compilers and toolchains (`gcc`, `clang`, `llvm`, `gdb`, `valgrind`, `rust`, `uv`, `python`, `nodejs`, `jdk-openjdk`), symlinks host credentials and IDE configs (`.ssh`, `.config/git`, `.gemini`, `VSCodium`), bootstraps `yay-bin` and `vscodium-bin` from the AUR via `init_hooks`, and exports the binaries (`exported_bins`) and VSCodium (`exported_apps`) directly back to the NixOS host. The very same build could very well be implemented in a Containerfile, also. To be clear, the script is *not perfect* and has some security gotchas, so use with caution, but it meets my needs very well (at least until I get VSCodium declaratively defined or managed otherwise).
+* **Bonus - Quasi-Declarative Distrobox ([`dotfiles/arch-dev/arch-dev.ini`](hosts/nixos-yoga/dotfiles/arch-dev/arch-dev.ini)):** A Podman-backed `distrobox-assemble` manifest (`quay.io/toolbx/arch-toolbox:latest`) that provisions an `arch-dev` build container with its own dedicated home directory (`~/arch-dev`). On creation, it automatically installs compilers and toolchains (`gcc`, `clang`, `llvm`, `gdb`, `valgrind`, `rust`, `uv`, `python`, `nodejs`, `jdk-openjdk`), symlinks host credentials and IDE configs (`.ssh`, `.config/git`, `.gemini`, `VSCodium`), bootstraps `yay-bin` and `vscodium-bin` from the AUR via `init_hooks`, and exports the binaries (`exported_bins`) and VSCodium (`exported_apps`) directly back to the NixOS host. The very same build could very well be implemented in a Containerfile, also. To be clear, the script is *not perfect* and has some security gotchas, so use with caution, but it can meet many needs very well.
 
 
 ## NOTE
