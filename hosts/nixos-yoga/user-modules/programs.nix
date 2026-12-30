@@ -1,10 +1,6 @@
 { pkgs, ... }:
 
 {
-  imports = [
-    ../../../shared-modules/programs.nix
-  ];
-
   programs = {
     kitty = {
       enable = true;

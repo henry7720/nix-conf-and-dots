@@ -6,6 +6,7 @@
     #   ./user-modules/theming.nix
     #   ./user-modules/desktop.nix
     ../../shared-modules/servers/packages.nix
+    ../../shared-modules/packages.nix
     ../../shared-modules/programs.nix
   ];
 
