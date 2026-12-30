@@ -7,10 +7,8 @@
       bluetui
       swaybg
       wl-clipboard
-      jq
       xwayland-satellite
       trashy
-
       makemkv
       pika-backup
       xournalpp
@@ -47,7 +45,6 @@
     ])
     # group kdePackages for cleanliness
     ++ (with pkgs.kdePackages; [
-      breeze-gtk
       breeze
       breeze.qt5
       isoimagewriter
