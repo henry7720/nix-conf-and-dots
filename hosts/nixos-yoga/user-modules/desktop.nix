@@ -1,5 +1,6 @@
 {
   config,
+  pkgs,
   osConfig ? null,
   ...
 }:
@@ -30,6 +31,68 @@ in
     wl-clip-persist = {
       enable = true;
       clipboardType = "regular"; # Avoids primary-selection quirks in Firefox/editors
+    };
+  };
+
+  systemd.user.services.niri-float-bitwarden = {
+    Unit = {
+      Description = "Float and center Firefox Bitwarden extension popups in Niri";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+      ConditionEnvironment = "NIRI_SOCKET";
+    };
+    Service = {
+      ExecStart = "${
+        pkgs.writeShellApplication {
+          name = "niri-float-bitwarden";
+          runtimeInputs = [
+            (osConfig.programs.niri.package or pkgs.niri)
+            pkgs.jq
+          ];
+          text = ''
+            w=450
+            h=500
+            bar_height=20
+
+            declare -A seen=()
+
+            niri msg -j event-stream | jq --unbuffered -r '
+              if has("WindowClosed") then
+                "close \(.WindowClosed.id)"
+              else
+                ((.WindowOpenedOrChanged.window // empty), (.WindowsChanged.windows[]? // empty))
+                | select(
+                    .is_floating == false
+                    and (.app_id // "" | test("^(firefox|org\\.mozilla\\.firefox)$"))
+                    and (.title // "" | test("^Extension: \\(Bitwarden Password Manager\\)"))
+                  )
+                | "float \(.id)"
+              end
+            ' | while read -r action id; do
+              case "$action" in
+                float)
+                  [[ -n "''${seen[$id]+x}" ]] && continue
+                  seen[$id]=1
+                  niri msg action move-window-to-floating --id "$id" >/dev/null 2>&1 || true
+                  niri msg action set-window-width --id "$id" "$w" >/dev/null 2>&1 || true
+                  niri msg action set-window-height --id "$id" "$h" >/dev/null 2>&1 || true
+                  if read -r ow oh < <(niri msg --json focused-output | jq -r '.logical | "\(.width) \(.height)"' || true) && [[ -n "''${ow:-}" && -n "''${oh:-}" ]]; then
+                    niri msg action move-floating-window --id "$id" -x "$(( (ow - w) / 2 ))" -y "$(( (oh - bar_height - h) / 2 ))" >/dev/null 2>&1 || true
+                  fi
+                  ;;
+                close)
+                  unset 'seen[$id]'
+                  ;;
+              esac
+            done
+          '';
+        }
+      }/bin/niri-float-bitwarden";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
     };
   };
 
