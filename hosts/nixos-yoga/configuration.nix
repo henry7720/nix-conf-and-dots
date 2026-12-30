@@ -158,10 +158,6 @@
     nerd-fonts.jetbrains-mono
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
-    # for resume below
-    source-sans
-    carlito
-    # for resume above
     arphic-ukai
     arphic-uming
     jigmo
