@@ -73,7 +73,12 @@ in
   systemd.user.services = {
     hyprpolkitagent.Unit.ConditionEnvironment = niriOnly;
     wl-clip-persist.Unit.ConditionEnvironment = niriOnly;
-    swayidle.Unit.ConditionEnvironment = lib.mkForce niriOnly;
+    # mkForce overrides HM's single-string WAYLAND_DISPLAY default; keep both so
+    # swayidle neither starts outside Niri nor fails without a Wayland socket
+    swayidle.Unit.ConditionEnvironment = lib.mkForce [
+      "WAYLAND_DISPLAY"
+      niriOnly
+    ];
 
     niri-float-bitwarden = {
       Unit = {
