@@ -14,7 +14,7 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@main
 
       - name: Check formatting
-        run: nix fmt -- --ci --excludes '**/hardware-configuration.nix'
+        run: nix fmt -- --ci
 
       - name: Evaluate NixOS configurations
         run: |

@@ -5,7 +5,7 @@ set -euo pipefail
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
 
-nix fmt -- --ci --excludes '**/hardware-configuration.nix'
+nix fmt -- --ci
 
 for host in nixos-yoga k8s-host1 k8s-host3; do
   echo "Evaluating $host..."
