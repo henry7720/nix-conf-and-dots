@@ -4,17 +4,17 @@
  *  Each module gets a tinted surface + thin underline in its color.
  *  ------------------------------------------------------------------ */
 
-@define-color c_base   #11111b;
-@define-color c_text   #fcfcfc;
-@define-color c_muted  #8d8d9a;
-@define-color c_dim    #505050;
+@define-color c_base #11111b;
+@define-color c_text #fcfcfc;
+@define-color c_muted #8d8d9a;
+@define-color c_dim #505050;
 @define-color c_purple #7e57c2;
-@define-color c_blue   #3daee9;
-@define-color c_teal   #1abc9c;
+@define-color c_blue #3daee9;
+@define-color c_teal #1abc9c;
 @define-color c_yellow #fdbc4b;
-@define-color c_green  #27ae60;
+@define-color c_green #27ae60;
 @define-color c_orange #f67400;
-@define-color c_red    #da4453;
+@define-color c_red #da4453;
 
 /* Reset everything so GTK's theme can't add hidden padding, borders or
  *  min-heights. This is what causes the clipping in a short bar. */
@@ -54,44 +54,44 @@ tooltip label {
 /* ---------- Workspaces ---------- */
 
 #workspaces {
-margin: 0 2px 0 0;
+    margin: 0 2px 0 0;
 }
 
 #workspaces button {
-padding: 0 5px;
-background: transparent;
-color: @c_muted;
-transition: all 0.15s;
+    padding: 0 5px;
+    background: transparent;
+    color: @c_muted;
+    transition: all 0.15s;
 }
 
 #workspaces button:hover {
-background: rgba(252, 252, 252, 0.08);
-color: @c_blue;
+    background: rgba(252, 252, 252, 0.08);
+    color: @c_blue;
 }
 
 #workspaces button.focused,
 #workspaces button.active {
-color: @c_text;
-background: alpha(@c_blue, 0.3);
-box-shadow: inset 0 -2px @c_blue;
+    color: @c_text;
+    background: alpha(@c_blue, 0.3);
+    box-shadow: inset 0 -2px @c_blue;
 }
 
 #workspaces button.urgent {
-color: @c_base;
-background: @c_red;
+    color: @c_base;
+    background: @c_red;
 }
 
 #mode {
-padding: 0 8px;
-color: @c_base;
-background: @c_purple;
+    padding: 0 8px;
+    color: @c_base;
+    background: @c_purple;
 }
 
 /* ---------- Window title ---------- */
 
 #window {
-margin: 0 8px;
-color: @c_text;
+    margin: 0 8px;
+    color: @c_text;
 }
 
 /* ---------- Modules: shared base (neutral surface) ---------- */
@@ -116,18 +116,18 @@ color: @c_text;
 #language,
 #keyboard-state,
 #mpd {
-padding: 0 8px;
-color: @c_text;
-background-color: rgba(252, 252, 252, 0.06);
-border-left: 1px solid rgba(252, 252, 252, 0.1);
-transition: color 0.15s, background-color 0.15s;
+    padding: 0 8px;
+    color: @c_text;
+    background-color: rgba(252, 252, 252, 0.06);
+    border-left: 1px solid rgba(252, 252, 252, 0.1);
+    transition: color 0.15s, background-color 0.15s;
 }
 
 /* No separator before the first module of each group */
-.modules-left > widget:first-child > label,
-.modules-center > widget:first-child > label,
-.modules-right > widget:first-child > label,
-.modules-right > widget:first-child > box {
+.modules-left>widget:first-child>label,
+.modules-center>widget:first-child>label,
+.modules-right>widget:first-child>label,
+.modules-right>widget:first-child>box {
     border-left: none;
 }
 
@@ -137,50 +137,52 @@ transition: color 0.15s, background-color 0.15s;
 #clock,
 #mpd,
 #custom-media {
-background-color: alpha(@c_purple, 0.28);
-box-shadow: inset 0 -2px @c_blue;
+    background-color: alpha(@c_purple, 0.28);
+    box-shadow: inset 0 -2px @c_blue;
 }
 
 /* blue: connectivity */
 #network,
 #custom-bluetooth {
-background-color: alpha(@c_blue, 0.2);
-box-shadow: inset 0 -2px @c_blue;
+    background-color: alpha(@c_blue, 0.2);
+    box-shadow: inset 0 -2px @c_blue;
 }
 
 /* hack for network icon */
 #network {
-padding-right: 15px;
+    padding-right: 15px;
 }
 
 #memory {
     padding-right: 12px;
 }
+
 /* teal: audio */
 #pulseaudio,
 #wireplumber {
-background-color: alpha(@c_teal, 0.2);
-box-shadow: inset 0 -2px @c_teal;
-padding-right: 10px;
+    background-color: alpha(@c_teal, 0.2);
+    box-shadow: inset 0 -2px @c_teal;
+    padding-right: 10px;
 }
 
 /* yellow: display */
 #backlight {
-background-color: alpha(@c_yellow, 0.16);
-box-shadow: inset 0 -2px @c_yellow;
+    background-color: alpha(@c_yellow, 0.16);
+    box-shadow: inset 0 -2px @c_yellow;
 }
 
 /* green: power */
 #battery,
 #power-profiles-daemon.power-saver {
-background-color: alpha(@c_green, 0.2);
-box-shadow: inset 0 -2px @c_green;
+    background-color: alpha(@c_green, 0.2);
+    box-shadow: inset 0 -2px @c_green;
 }
 
 /* hack for spacing */
 #power-profiles-daemon {
-  padding-right: 12px;
+    padding-right: 12px;
 }
+
 /* cpu / memory / disk / temperature / tray / etc. stay neutral */
 
 /* ---------- Hover: strengthen the tint ---------- */
@@ -188,47 +190,47 @@ box-shadow: inset 0 -2px @c_green;
 #clock:hover,
 #mpd:hover,
 #custom-media:hover {
-background-color: alpha(@c_purple, 0.42);
+    background-color: alpha(@c_purple, 0.42);
 }
 
 #network:hover,
 #custom-bluetooth:hover {
-background-color: alpha(@c_blue, 0.34);
+    background-color: alpha(@c_blue, 0.34);
 }
 
 #pulseaudio:hover,
 #wireplumber:hover {
-background-color: alpha(@c_teal, 0.34);
+    background-color: alpha(@c_teal, 0.34);
 }
 
 #backlight:hover {
-background-color: alpha(@c_yellow, 0.28);
+    background-color: alpha(@c_yellow, 0.28);
 }
 
 /* hack for spacing */
 #battery {
-  padding-right: 15px;
+    padding-right: 15px;
 }
 
 #battery:hover {
-background-color: alpha(@c_green, 0.34);
+    background-color: alpha(@c_green, 0.34);
 }
 
 #custom-power:hover {
-background-color: alpha(@c_red, 0.34);
+    background-color: alpha(@c_red, 0.34);
 }
 
 /* ---------- Status overrides (only when they mean something) ---------- */
 
 #battery.warning:not(.charging) {
-background-color: alpha(@c_orange, 0.28);
-box-shadow: inset 0 -2px @c_orange;
+    background-color: alpha(@c_orange, 0.28);
+    box-shadow: inset 0 -2px @c_orange;
 }
 
 #battery.critical:not(.charging) {
-background-color: alpha(@c_red, 0.35);
-box-shadow: inset 0 -2px @c_red;
-animation: blink 0.8s steps(2) infinite alternate;
+    background-color: alpha(@c_red, 0.35);
+    box-shadow: inset 0 -2px @c_red;
+    animation: blink 0.8s steps(2) infinite alternate;
 }
 
 @keyframes blink {
@@ -239,112 +241,113 @@ animation: blink 0.8s steps(2) infinite alternate;
 }
 
 #cpu {
-  padding-right: 12px;
+    padding-right: 12px;
 }
 
 #cpu.warning,
 #memory.warning,
 #temperature.warning {
-background-color: alpha(@c_orange, 0.28);
-box-shadow: inset 0 -2px @c_orange;
+    background-color: alpha(@c_orange, 0.28);
+    box-shadow: inset 0 -2px @c_orange;
 }
 
 #cpu.critical,
 #memory.critical,
 #temperature.critical {
-background-color: alpha(@c_red, 0.35);
-box-shadow: inset 0 -2px @c_red;
+    background-color: alpha(@c_red, 0.35);
+    box-shadow: inset 0 -2px @c_red;
 }
 
 #network.disconnected,
 #mpd.disconnected {
-background-color: alpha(@c_red, 0.28);
-box-shadow: inset 0 -2px @c_red;
+    background-color: alpha(@c_red, 0.28);
+    box-shadow: inset 0 -2px @c_red;
 }
 
 #pulseaudio.muted,
 #wireplumber.muted {
-color: @c_dim;
-background-color: rgba(252, 252, 252, 0.06);
-box-shadow: none;
+    color: @c_dim;
+    background-color: rgba(252, 252, 252, 0.06);
+    box-shadow: none;
 }
 
 #power-profiles-daemon.performance {
-background-color: alpha(@c_red, 0.28);
-box-shadow: inset 0 -2px @c_red;
+    background-color: alpha(@c_red, 0.28);
+    box-shadow: inset 0 -2px @c_red;
 }
 
 #power-profiles-daemon.balanced {
-background-color: alpha(@c_blue, 0.2);
-box-shadow: inset 0 -2px @c_blue;
+    background-color: alpha(@c_blue, 0.2);
+    box-shadow: inset 0 -2px @c_blue;
 }
 
 #idle_inhibitor {
-color: @c_dim;
+    color: @c_dim;
+    padding-right: 15px;
 }
 
 #idle_inhibitor.activated {
-color: @c_text;
-background-color: alpha(@c_purple, 0.28);
-box-shadow: inset 0 -2px @c_purple;
+    color: @c_text;
+    background-color: alpha(@c_purple, 0.28);
+    box-shadow: inset 0 -2px @c_green;
 }
 
 #mpd.paused {
-color: @c_muted;
+    color: @c_muted;
 }
 
 #mpd.stopped {
-color: @c_dim;
-background-color: rgba(252, 252, 252, 0.06);
-box-shadow: none;
+    color: @c_dim;
+    background-color: rgba(252, 252, 252, 0.06);
+    box-shadow: none;
 }
 
 #custom-media {
-min-width: 100px;
+    min-width: 100px;
 }
 
 #scratchpad.empty {
-background-color: transparent;
+    background-color: transparent;
 }
 
-#keyboard-state > label.locked {
-background-color: rgba(252, 252, 252, 0.1);
+#keyboard-state>label.locked {
+    background-color: rgba(252, 252, 252, 0.1);
 }
 
 /* ---------- Tray ---------- */
 
 #tray {
-padding: 0 6px;
+    padding: 0 6px;
 }
 
-#tray > .passive {
--gtk-icon-effect: dim;
+#tray>.passive {
+    -gtk-icon-effect: dim;
 }
 
-#tray > .needs-attention {
--gtk-icon-effect: highlight;
-background-color: @c_red;
+#tray>.needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @c_red;
 }
 
 /* ---------- Privacy indicators ---------- */
 
 #privacy {
-padding: 0;
+    padding: 0;
 }
 
 #privacy-item {
-padding: 0 6px;
-color: @c_text;
+    padding: 0 6px;
+    color: @c_text;
 }
 
 #privacy-item.screenshare {
-background-color: @c_orange;
+    background-color: @c_orange;
 }
 
 #privacy-item.audio-in {
-background-color: @c_green;
+    background-color: @c_green;
 }
 
 #privacy-item.audio-out {
-background-color: @c_blue;
+    background-color: @c_blue;
 }
