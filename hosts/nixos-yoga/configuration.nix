@@ -117,6 +117,7 @@
     extraLocales = [
       "zh_TW.UTF-8/UTF-8"
       "zh_CN.UTF-8/UTF-8"
+      "es_MX.UTF-8/UTF-8"
     ];
     # not necessary, but use to override per-case if ever desired
     # extraLocaleSettings = {
@@ -181,6 +182,13 @@
 
     # Remove KDE PIM suite (akonadi, kmail/ktnef, kontact, merkuro)
     kde-pim.enable = false;
+
+    # Apps with NixOS modules shared across users
+    # (kclock also registers D-Bus services; obs-studio supports enableVirtualCamera)
+    kclock.enable = true;
+    vlc.enable = true;
+    vim.enable = true;
+    obs-studio.enable = true;
 
     nix-ld.enable = true;
   };
@@ -307,6 +315,33 @@
     };
   };
 
+  nixpkgs.overlays = [
+    (_final: prev: {
+      # Trim top-level glibcLocales so buildFHSEnv apps (antigravity-ide-fhs) reuse
+      # the system locales (~6 MiB) instead of pulling the full ~222 MiB archive
+      glibcLocales = prev.glibcLocales.override {
+        allLocales = false;
+        locales = config.i18n.supportedLocales;
+      };
+
+      # Use an overlay because plasma6.nix appends skanpage outside optionalPackages
+      # (when hardware.sane.enable = true), so environment.plasma6.excludePackages
+      # cannot filter it. Default skanpage has tesseractLanguages = [ ] (no OCR langs).
+      kdePackages = prev.kdePackages.overrideScope (
+        _kfinal: kprev: {
+          skanpage = kprev.skanpage.override {
+            tesseractLanguages = [
+              "eng"
+              "chi_sim"
+              "chi_tra"
+              "spa"
+            ]; # or null to include all languages
+          };
+        }
+      );
+    })
+  ];
+
   environment = {
     plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
@@ -315,10 +350,38 @@
 
     # List packages installed in system profile.
     # You can use https://search.nixos.org/ to find more packages (and options).
-    systemPackages = with pkgs; [
-      brightnessctl
-      sbctl
-    ];
+    systemPackages =
+      (with pkgs; [
+        brightnessctl
+        # Shared apps without NixOS programs.* installers (sbctl omitted: lanzaboote uses lzbt directly)
+        audacious
+        pika-backup
+        podman-compose
+        krita
+        xournalpp
+        trashy
+        ffmpeg-full
+        nixfmt
+        mkvtoolnix
+        playerctl
+        bluetui
+        gimp
+        audacity
+        wl-clipboard
+        libreoffice-qt
+        qalculate-qt
+        distrobox
+        # programs.chromium only manages policies/extensions, not the browser package
+        ungoogled-chromium
+      ])
+      # group kdePackages for cleanliness
+      # (breeze, breeze.qt5, gwenview, okular, ark, kate, and skanpage are already provided by plasma6;
+      # skanpage's tesseractLanguages override is applied above)
+      ++ (with pkgs.kdePackages; [
+        kdenlive
+        kolourpaint
+        kcharselect
+      ]);
   };
 
   # List services that you want to enable:
