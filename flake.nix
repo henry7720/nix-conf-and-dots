@@ -46,6 +46,8 @@
       ...
     }@inputs:
     {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
       nixosConfigurations = {
         # Matches networking.hostName = "nixos-yoga" in configuration.nix
         nixos-yoga = nixpkgs.lib.nixosSystem {
