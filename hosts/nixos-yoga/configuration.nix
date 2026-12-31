@@ -271,6 +271,7 @@
   services = {
     desktopManager.plasma6.enable = true;
     # displayManager.plasma-login-manager.enable = true；
+    displayManager.defaultSession = lib.mkDefault "niri";
 
     tuned = {
       enable = true;
