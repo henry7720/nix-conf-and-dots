@@ -26,8 +26,6 @@
     };
 
     joplin-desktop.enable = true;
-
-    yt-dlp.enable = true;
     jq.enable = true;
 
     firefox = {

@@ -317,13 +317,6 @@
 
   nixpkgs.overlays = [
     (_final: prev: {
-      # Trim top-level glibcLocales so buildFHSEnv apps (antigravity-ide-fhs) reuse
-      # the system locales (~6 MiB) instead of pulling the full ~222 MiB archive
-      glibcLocales = prev.glibcLocales.override {
-        allLocales = false;
-        locales = config.i18n.supportedLocales;
-      };
-
       # Use an overlay because plasma6.nix appends skanpage outside optionalPackages
       # (when hardware.sane.enable = true), so environment.plasma6.excludePackages
       # cannot filter it. Default skanpage has tesseractLanguages = [ ] (no OCR langs).
@@ -356,6 +349,7 @@
         # Shared apps without NixOS programs.* installers (sbctl omitted: lanzaboote uses lzbt directly)
         audacious
         pika-backup
+        yt-dlp
         podman-compose
         krita
         xournalpp
