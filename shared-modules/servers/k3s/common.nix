@@ -19,9 +19,8 @@
     tailscale.extraSetFlags = [ "--ssh" ];
   };
 
-  # explicitly enable firewall, even though it's default
+  # firewall rules
   networking.firewall = {
-    enable = true;
     trustedInterfaces = [
       # unnecessary since we connect over LAN:
       # "tailscale0"
