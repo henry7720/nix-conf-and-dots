@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  # Henry-only or HM-configured programs.
+  # Shared unconfigured apps (obs-studio, libreoffice-qt, qalculate-qt, distrobox,
+  # ungoogled-chromium) live in configuration.nix.
   programs = {
     kitty = {
       enable = true;
@@ -22,7 +25,6 @@
       };
     };
 
-    obs-studio.enable = true;
     joplin-desktop.enable = true;
 
     yt-dlp.enable = true;
@@ -53,24 +55,8 @@
     # temp disable for failing system build
     # anki.enable = true;
 
-    chromium = {
-      enable = true;
-      package = pkgs.ungoogled-chromium;
-    };
-
     swaylock.enable = true;
     wiremix.enable = true;
-    qalculate = {
-      enable = true;
-      package = pkgs.qalculate-qt;
-    };
-
-    libreoffice = {
-      enable = true;
-      package = pkgs.libreoffice-qt;
-    };
-
-    distrobox.enable = true;
     antigravity-cli.enable = true;
   };
 }
