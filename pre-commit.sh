@@ -9,5 +9,5 @@ nix fmt --no-warn-dirty -- --ci
 
 for host in nixos-yoga k8s-host1 k8s-host3; do
   echo "Evaluating $host..."
-  nix eval --raw ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath" >/dev/null
+  nix eval --no-warn-dirty --raw ".#nixosConfigurations.${host}.config.system.build.toplevel.drvPath" >/dev/null
 done
