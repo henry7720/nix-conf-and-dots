@@ -133,7 +133,7 @@ output "HDMI-A-1" {
 
 // can set backdrop color for overview, although i don't much like
 /-overview {
-    backdrop-color "#a32cc4"
+    backdrop-color "#7e57c2"
 }
 
 // Settings that influence how windows are positioned and sized.
@@ -198,7 +198,7 @@ layout {
 
         // Color of the ring on the active monitor.
         // active-color "#7fc8ff"
-        active-color "#a32cc4"
+        active-color "#7e57c2"
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place

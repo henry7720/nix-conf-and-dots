@@ -8,7 +8,7 @@
 @define-color c_text   #fcfcfc;
 @define-color c_muted  #8d8d9a;
 @define-color c_dim    #505050;
-@define-color c_purple #a32cc4;
+@define-color c_purple #7e57c2;
 @define-color c_blue   #3daee9;
 @define-color c_teal   #1abc9c;
 @define-color c_yellow #fdbc4b;
@@ -32,7 +32,7 @@
 
 window#waybar {
     background-color: rgb(17, 17, 27);
-    /*border-bottom: 1px solid rgba(163, 44, 196, 0.45);*/
+    /*border-bottom: 1px solid rgba(126, 87, 194, 0.45);*/
     color: @c_muted;
     transition: background-color 0.3s;
 }

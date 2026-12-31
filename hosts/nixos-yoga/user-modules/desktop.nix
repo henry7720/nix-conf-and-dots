@@ -23,7 +23,7 @@ in
       enable = true;
       settings = {
         background-color = "#11111bef";
-        border-color = "#a32cc4ff";
+        border-color = "#7e57c2ff";
         default-timeout = 10000;
       };
     };
@@ -120,7 +120,7 @@ in
           input = "fcfcfcff";
           selection = "3daee9ff";
           selection-text = "fcfcfcff";
-          border = "a32cc4ff";
+          border = "7e57c2ff";
         };
 
         border = {
