@@ -194,6 +194,9 @@
         firefox
         ungoogled-chromium
         qalculate-qt
+        audacious
+        podman-compose
+        distrobox
       ];
     };
   };
@@ -220,6 +223,9 @@
     virt-manager.enable = true;
     dconf.enable = true;
     k3b.enable = true;
+
+    # Remove KDE PIM suite (akonadi, kmail/ktnef, kontact, merkuro)
+    kde-pim.enable = false;
   };
 
   virtualisation = {
@@ -350,6 +356,11 @@
   };
 
   environment = {
+    plasma6.excludePackages = with pkgs.kdePackages; [
+      elisa
+      qrca
+    ];
+
     systemPackages = with pkgs; [
       brightnessctl
       sbctl
