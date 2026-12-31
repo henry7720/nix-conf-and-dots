@@ -70,16 +70,16 @@ in
   };
 
   systemd.user.services = {
-    hyprpolkitagent.Unit.ConditionEnvironment = "NIRI_SOCKET";
-    wl-clip-persist.Unit.ConditionEnvironment = "NIRI_SOCKET";
-    swayidle.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
+    hyprpolkitagent.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
+    wl-clip-persist.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
+    swayidle.Unit.ConditionEnvironment = lib.mkForce "XDG_CURRENT_DESKTOP=niri";
 
     niri-float-bitwarden = {
       Unit = {
         Description = "Float and center Firefox Bitwarden extension popups in Niri";
         PartOf = [ "graphical-session.target" ];
         After = [ "graphical-session.target" ];
-        ConditionEnvironment = "NIRI_SOCKET";
+        ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
       };
       Service = {
         ExecStart = "${
@@ -240,7 +240,7 @@ in
     "pika-backup".source = symlink "${fullDotfilesDir}/pika-backup";
     "systemd/user/mako.service.d/niri-only.conf".text = ''
       [Unit]
-      ConditionEnvironment=NIRI_SOCKET
+      ConditionEnvironment=XDG_CURRENT_DESKTOP=niri
     '';
   };
 }
