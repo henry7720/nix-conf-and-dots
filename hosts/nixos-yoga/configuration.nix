@@ -3,6 +3,7 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
+  config,
   pkgs,
   lib,
   ...
@@ -180,7 +181,7 @@
 
     "nina" = {
       isNormalUser = true;
-      description = "";
+      description = "Nina";
       extraGroups = [
         "networkmanager"
         "cdrom"
