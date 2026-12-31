@@ -277,7 +277,7 @@
 
   services = {
     desktopManager.plasma6.enable = true;
-    # displayManager.plasma-login-manager.enable = true；
+    displayManager.plasma-login-manager.enable = true;
     displayManager.defaultSession = lib.mkForce "niri";
 
     tuned = {
@@ -285,17 +285,18 @@
       ppdSupport = true;
     };
 
-    greetd = {
-      enable = true;
-      settings = {
-        default_session = {
-          # Launches tuigreet, shows the time, and sets Niri as the default command
-          # --cmd niri-session, --remember* flags for extra user
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-user-session";
-          user = "greeter";
-        };
-      };
-    };
+    # disable greetd doodoo
+    # greetd = {
+    #   enable = true;
+    #   settings = {
+    #     default_session = {
+    #       # Launches tuigreet, shows the time, and sets Niri as the default command
+    #       # --cmd niri-session, --remember* flags for extra user
+    #       command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-user-session";
+    #       user = "greeter";
+    #     };
+    #   };
+    # };
 
     # enable systemd-resolved, disable multicastto avoid avahi conflict
     resolved = {
