@@ -12,6 +12,7 @@ let
   fullDotfilesDir = "${homeDir}/nixos/hosts/${hostName}/users/${config.home.username}/dotfiles";
   symlink = config.lib.file.mkOutOfStoreSymlink;
   niriPkg = osConfig.programs.niri.package or pkgs.niri;
+  acPower = "${pkgs.systemd}/bin/systemd-ac-power";
   lockCmd = "${
     pkgs.writeShellApplication {
       name = "niri-lock";
@@ -53,7 +54,7 @@ in
       timeouts = [
         {
           timeout = 600; # 10 min: lock screen on battery only
-          command = "${pkgs.systemd}/bin/systemd-ac-power || ${lockCmd}";
+          command = "${acPower} || ${lockCmd}";
         }
         {
           timeout = 900; # 15 min: turn off monitors
@@ -62,7 +63,7 @@ in
         }
         {
           timeout = 1200; # 20 min: suspend on battery only
-          command = "${pkgs.systemd}/bin/systemd-ac-power || ${pkgs.systemd}/bin/systemctl suspend";
+          command = "${acPower} || ${pkgs.systemd}/bin/systemctl suspend";
         }
       ];
     };
@@ -85,7 +86,7 @@ in
           pkgs.writeShellApplication {
             name = "niri-float-bitwarden";
             runtimeInputs = [
-              (osConfig.programs.niri.package or pkgs.niri)
+              niriPkg
               pkgs.jq
             ];
             text = ''
