@@ -1,48 +1,17 @@
 { pkgs, ... }:
 
 {
-  home.packages =
-    (with pkgs; [
-      playerctl
-      bluetui
-      swaybg
-      wl-clipboard
-      xwayland-satellite
-      trashy
-      makemkv
-      pika-backup
-      xournalpp
-      freefilesync
-      filezilla
-      krita
-      remmina
-      qbittorrent
-      mkvtoolnix
-      vlc
-      audacious
-      signal-desktop
-      podman-compose
-      nixfmt
-      ffmpeg-full
-    ])
-    # group kdePackages for cleanliness
-    ++ (with pkgs.kdePackages; [
-      breeze
-      breeze.qt5
-      isoimagewriter
-      gwenview
-      okular
-      kclock
-      kcharselect
-      ark
-      kdenlive
-      kate
-      (skanpage.override {
-        tesseractLanguages = [
-          "eng"
-          # "chi_sim"
-          # "chi_tra"
-        ]; # or null to include all languages
-      })
-    ]);
+  # Henry-only and Niri-specific packages without HM/NixOS modules.
+  # Shared apps and Plasma-provided KDE apps live in configuration.nix.
+  home.packages = with pkgs; [
+    swaybg
+    xwayland-satellite
+    makemkv
+    freefilesync
+    filezilla
+    remmina
+    qbittorrent
+    signal-desktop
+    kdePackages.isoimagewriter
+  ];
 }
