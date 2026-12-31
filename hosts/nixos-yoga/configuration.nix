@@ -283,7 +283,7 @@
       settings = {
         default_session = {
           # Launches tuigreet, shows the time, and sets Niri as the default command
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session --remember --remember-user-session";
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --remember --remember-user-session";
           user = "greeter";
         };
       };
