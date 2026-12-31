@@ -35,6 +35,7 @@ in
       name = "Noto Sans";
       size = 10;
     };
+    gtk2.force = true;
     gtk3 = {
       bookmarks = [
         "file://${homeDir}/Documents"
