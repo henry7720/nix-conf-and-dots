@@ -12,31 +12,15 @@
       "lp"
     ];
     packages = with pkgs; [
-      vlc
-      libreoffice-qt
+      # Kept per-user so Nina doesn't depend on Henry's HM configs
       firefox
-      ungoogled-chromium
-      qalculate-qt
-      audacious
-      podman-compose
-      distrobox
       git
       gh
-      gcc
-      gnumake # make
-      clang
-      llvm
-      gdb
-      valgrind
-      rustc
-      cargo # rust ecosystem
+      # Kept per-user to avoid polluting system PATH for direnv/Distrobox workflows
       python3
       uv
-      nodejs # includes npm in nixpkgs
-      jdk # jdk-openjdk
       antigravity-ide-fhs
       claude-code
-      pika-backup
     ];
   };
 }
