@@ -164,18 +164,37 @@
   ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."henry" = {
-    isNormalUser = true;
-    description = "Henry";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "cdrom"
-      "libvirtd"
-      "scanner"
-      "lp"
-    ];
-    # packages = with pkgs; [];
+  users.users = {
+    "henry" = {
+      isNormalUser = true;
+      description = "Henry";
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "cdrom"
+        "libvirtd"
+        "scanner"
+        "lp"
+      ];
+    };
+
+    "nina" = {
+      isNormalUser = true;
+      description = "";
+      extraGroups = [
+        "networkmanager"
+        "cdrom"
+        "scanner"
+        "lp"
+      ];
+      packages = with pkgs; [
+        vlc
+        libreoffice-qt
+        firefox
+        ungoogled-chromium
+        qalculate-qt
+      ];
+    };
   };
 
   programs = {
@@ -250,6 +269,9 @@
   };
 
   services = {
+    desktopManager.plasma6.enable = true;
+    # displayManager.plasma-login-manager.enable = true；
+
     tuned = {
       enable = true;
       ppdSupport = true;
@@ -260,7 +282,7 @@
       settings = {
         default_session = {
           # Launches tuigreet, shows the time, and sets Niri as the default command
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
+          command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session --remember --remember-user-session";
           user = "greeter";
         };
       };
