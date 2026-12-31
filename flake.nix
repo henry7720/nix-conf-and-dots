@@ -25,6 +25,12 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
@@ -35,6 +41,7 @@
       lanzaboote,
       home-manager,
       home-manager-stable,
+      plasma-manager,
       #nix-flatpak,
       ...
     }@inputs:
@@ -57,6 +64,7 @@
                 # extraSpecialArgs = { inherit inputs; };
                 users.henry = ./hosts/nixos-yoga/home.nix;
                 # sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
+                sharedModules = [ plasma-manager.homeModules.plasma-manager ];
               };
             }
           ];
