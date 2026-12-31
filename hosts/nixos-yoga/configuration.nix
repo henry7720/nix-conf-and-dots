@@ -294,6 +294,12 @@
   services = {
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
+
+    # force no sleep when exiting niri
+    logind.settings.Login = {
+      HandleLidSwitchExternalPower = "ignore";
+    };
+
     displayManager.defaultSession = lib.mkForce "niri";
 
     tuned = {
