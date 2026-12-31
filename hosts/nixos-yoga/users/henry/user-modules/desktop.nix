@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   osConfig ? null,
   ...
@@ -10,6 +11,19 @@ let
   hostName = osConfig.networking.hostName or config.networking.hostName;
   fullDotfilesDir = "${homeDir}/nixos/hosts/${hostName}/users/${config.home.username}/dotfiles";
   symlink = config.lib.file.mkOutOfStoreSymlink;
+  niriPkg = osConfig.programs.niri.package or pkgs.niri;
+  lockCmd = "${
+    pkgs.writeShellApplication {
+      name = "niri-lock";
+      runtimeInputs = [
+        pkgs.procps
+        config.programs.swaylock.package
+      ];
+      text = ''
+        pgrep -x swaylock >/dev/null || swaylock -f --scaling fill -i "${homeDir}/.config/niri/Chicago.jpg"
+      '';
+    }
+  }/bin/niri-lock";
 in
 {
   services = {
@@ -29,11 +43,35 @@ in
       enable = true;
       clipboardType = "regular"; # Avoids primary-selection quirks in Firefox/editors
     };
+
+    swayidle = {
+      enable = true;
+      events = {
+        before-sleep = lockCmd;
+        lock = lockCmd;
+      };
+      timeouts = [
+        {
+          timeout = 600; # 10 min: lock screen on battery only
+          command = "${pkgs.systemd}/bin/systemd-ac-power || ${lockCmd}";
+        }
+        {
+          timeout = 900; # 15 min: turn off monitors
+          command = "${niriPkg}/bin/niri msg action power-off-monitors";
+          resumeCommand = "${niriPkg}/bin/niri msg action power-on-monitors";
+        }
+        {
+          timeout = 1200; # 20 min: suspend on battery only
+          command = "${pkgs.systemd}/bin/systemd-ac-power || ${pkgs.systemd}/bin/systemctl suspend";
+        }
+      ];
+    };
   };
 
   systemd.user.services = {
     hyprpolkitagent.Unit.ConditionEnvironment = "NIRI_SOCKET";
     wl-clip-persist.Unit.ConditionEnvironment = "NIRI_SOCKET";
+    swayidle.Unit.ConditionEnvironment = lib.mkForce "NIRI_SOCKET";
 
     niri-float-bitwarden = {
       Unit = {
