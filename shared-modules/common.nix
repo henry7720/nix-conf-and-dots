@@ -25,6 +25,7 @@
     registry.nixpkgs.flake = lib.mkDefault inputs.nixpkgs;
 
     settings = {
+      allowed-users = [ "@wheel" ];
       auto-optimise-store = true;
       experimental-features = [
         "nix-command"
@@ -35,7 +36,7 @@
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 30d";
+      options = "--delete-older-than 21d";
     };
   };
 
