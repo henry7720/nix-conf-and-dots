@@ -13,6 +13,7 @@ let
   symlink = config.lib.file.mkOutOfStoreSymlink;
   niriPkg = osConfig.programs.niri.package or pkgs.niri;
   acPower = "${pkgs.systemd}/bin/systemd-ac-power";
+  niriOnly = "XDG_CURRENT_DESKTOP=niri";
   lockCmd = "${
     pkgs.writeShellApplication {
       name = "niri-lock";
@@ -70,16 +71,16 @@ in
   };
 
   systemd.user.services = {
-    hyprpolkitagent.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
-    wl-clip-persist.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
-    swayidle.Unit.ConditionEnvironment = lib.mkForce "XDG_CURRENT_DESKTOP=niri";
+    hyprpolkitagent.Unit.ConditionEnvironment = niriOnly;
+    wl-clip-persist.Unit.ConditionEnvironment = niriOnly;
+    swayidle.Unit.ConditionEnvironment = lib.mkForce niriOnly;
 
     niri-float-bitwarden = {
       Unit = {
         Description = "Float and center Firefox Bitwarden extension popups in Niri";
         PartOf = [ "graphical-session.target" ];
         After = [ "graphical-session.target" ];
-        ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
+        ConditionEnvironment = niriOnly;
       };
       Service = {
         ExecStart = "${
@@ -240,7 +241,7 @@ in
     "pika-backup".source = symlink "${fullDotfilesDir}/pika-backup";
     "systemd/user/mako.service.d/niri-only.conf".text = ''
       [Unit]
-      ConditionEnvironment=XDG_CURRENT_DESKTOP=niri
+      ConditionEnvironment=${niriOnly}
     '';
   };
 }
