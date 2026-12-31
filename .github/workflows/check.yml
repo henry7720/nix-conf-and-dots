@@ -8,24 +8,13 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    container: debian:trixie
     steps:
-      - name: Install prerequisites
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl git sudo xz-utils
-
       - uses: actions/checkout@v4
-
-      - name: Mark workspace as safe git directory
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - uses: cachix/install-nix-action@v32
         with:
-          install_options: "--no-daemon"
           extra_nix_config: |
             experimental-features = nix-command flakes
-            sandbox = false
 
       - name: Check formatting
         run: nix fmt -- --ci
