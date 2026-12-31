@@ -14,7 +14,7 @@
     ],
     "modules-right": [
         "tray",
-        //"idle_inhibitor",
+        "idle_inhibitor",
         "custom/bluetooth",
         "pulseaudio",
         "network",
@@ -62,13 +62,13 @@
         "tooltip-format": "MPD (connected)",
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
-    // "idle_inhibitor": {
-    //     "format": "{icon}",
-    //     "format-icons": {
-    //         "activated": "",
-    //         "deactivated": ""
-    //     }
-    // },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
     "tray": {
         // "icon-size": 21,
         "spacing": 10
@@ -79,7 +79,7 @@
     },
     "clock": {
         "format": "{:%H:%M:%S}",
-	"interval": 1,
+        "interval": 1,
         // "timezone": "America/New_York",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "{:%Y-%m-%d}"
@@ -171,7 +171,7 @@
             "headphone": "",
             "hands-free": "",
             // disable broken icons, by emptying whatever was here
-	    "headset": "",
+            "headset": "",
             "phone": "",
             "portable": "",
             "car": "",
@@ -185,9 +185,9 @@
         //"on-click": "flatpak run org.pulseaudio.pavucontrol -t 3"
     },
     "custom/bluetooth": {
-      "format": "",
-      "tooltip": false,
-      "on-click": "pkill -x bluetui || exec kitty --class bluetui -o confirm_os_window_close=0 -e bluetui"
+        "format": "",
+        "tooltip": false,
+        "on-click": "pkill -x bluetui || exec kitty --class bluetui -o confirm_os_window_close=0 -e bluetui"
     },
     "custom/power": {
         "format": "⏻",
