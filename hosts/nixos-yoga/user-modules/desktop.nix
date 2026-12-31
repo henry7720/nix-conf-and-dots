@@ -34,65 +34,70 @@ in
     };
   };
 
-  systemd.user.services.niri-float-bitwarden = {
-    Unit = {
-      Description = "Float and center Firefox Bitwarden extension popups in Niri";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-      ConditionEnvironment = "NIRI_SOCKET";
-    };
-    Service = {
-      ExecStart = "${
-        pkgs.writeShellApplication {
-          name = "niri-float-bitwarden";
-          runtimeInputs = [
-            (osConfig.programs.niri.package or pkgs.niri)
-            pkgs.jq
-          ];
-          text = ''
-            w=450
-            h=500
-            bar_height=20
+  systemd.user.services = {
+    hyprpolkitagent.Unit.ConditionEnvironment = "NIRI_SOCKET";
+    wl-clip-persist.Unit.ConditionEnvironment = "NIRI_SOCKET";
 
-            declare -A seen=()
+    niri-float-bitwarden = {
+      Unit = {
+        Description = "Float and center Firefox Bitwarden extension popups in Niri";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+        ConditionEnvironment = "NIRI_SOCKET";
+      };
+      Service = {
+        ExecStart = "${
+          pkgs.writeShellApplication {
+            name = "niri-float-bitwarden";
+            runtimeInputs = [
+              (osConfig.programs.niri.package or pkgs.niri)
+              pkgs.jq
+            ];
+            text = ''
+              w=450
+              h=500
+              bar_height=20
 
-            niri msg -j event-stream | jq --unbuffered -r '
-              if has("WindowClosed") then
-                "close \(.WindowClosed.id)"
-              else
-                ((.WindowOpenedOrChanged.window // empty), (.WindowsChanged.windows[]? // empty))
-                | select(
-                    .is_floating == false
-                    and (.app_id // "" | test("^(firefox|org\\.mozilla\\.firefox)$"))
-                    and (.title // "" | test("^Extension: \\(Bitwarden Password Manager\\)"))
-                  )
-                | "float \(.id)"
-              end
-            ' | while read -r action id; do
-              case "$action" in
-                float)
-                  [[ -n "''${seen[$id]+x}" ]] && continue
-                  seen[$id]=1
-                  niri msg action move-window-to-floating --id "$id" >/dev/null 2>&1 || true
-                  niri msg action set-window-width --id "$id" "$w" >/dev/null 2>&1 || true
-                  niri msg action set-window-height --id "$id" "$h" >/dev/null 2>&1 || true
-                  if read -r ow oh < <(niri msg --json focused-output | jq -r '.logical | "\(.width) \(.height)"' || true) && [[ -n "''${ow:-}" && -n "''${oh:-}" ]]; then
-                    niri msg action move-floating-window --id "$id" -x "$(( (ow - w) / 2 ))" -y "$(( (oh - bar_height - h) / 2 ))" >/dev/null 2>&1 || true
-                  fi
-                  ;;
-                close)
-                  unset 'seen[$id]'
-                  ;;
-              esac
-            done
-          '';
-        }
-      }/bin/niri-float-bitwarden";
-      Restart = "on-failure";
-      RestartSec = 2;
-    };
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
+              declare -A seen=()
+
+              niri msg -j event-stream | jq --unbuffered -r '
+                if has("WindowClosed") then
+                  "close \(.WindowClosed.id)"
+                else
+                  ((.WindowOpenedOrChanged.window // empty), (.WindowsChanged.windows[]? // empty))
+                  | select(
+                      .is_floating == false
+                      and (.app_id // "" | test("^(firefox|org\\.mozilla\\.firefox)$"))
+                      and (.title // "" | test("^Extension: \\(Bitwarden Password Manager\\)"))
+                    )
+                  | "float \(.id)"
+                end
+              ' | while read -r action id; do
+                case "$action" in
+                  float)
+                    [[ -n "''${seen[$id]+x}" ]] && continue
+                    seen[$id]=1
+                    niri msg action move-window-to-floating --id "$id" >/dev/null 2>&1 || true
+                    niri msg action set-window-width --id "$id" "$w" >/dev/null 2>&1 || true
+                    niri msg action set-window-height --id "$id" "$h" >/dev/null 2>&1 || true
+                    if read -r ow oh < <(niri msg --json focused-output | jq -r '.logical | "\(.width) \(.height)"' || true) && [[ -n "''${ow:-}" && -n "''${oh:-}" ]]; then
+                      niri msg action move-floating-window --id "$id" -x "$(( (ow - w) / 2 ))" -y "$(( (oh - bar_height - h) / 2 ))" >/dev/null 2>&1 || true
+                    fi
+                    ;;
+                  close)
+                    unset 'seen[$id]'
+                    ;;
+                esac
+              done
+            '';
+          }
+        }/bin/niri-float-bitwarden";
+        Restart = "on-failure";
+        RestartSec = 2;
+      };
+      Install = {
+        WantedBy = [ "graphical-session.target" ];
+      };
     };
   };
 
@@ -213,9 +218,13 @@ in
     "Thunar/uca.xml".source = ../dotfiles/Thunar/uca.xml;
     "xdg-terminals.list".text = "kitty.desktop";
     "niri".source = symlink "${fullDotfilesDir}/niri";
-    "rofi".source = symlink "${fullDotfilesDir}/rofi";
+    # "rofi".source = symlink "${fullDotfilesDir}/rofi";
     "arch-dev".source = symlink "${fullDotfilesDir}/arch-dev";
     "fcitx5".source = symlink "${fullDotfilesDir}/fcitx5";
     "pika-backup".source = symlink "${fullDotfilesDir}/pika-backup";
+    "systemd/user/mako.service.d/niri-only.conf".text = ''
+      [Unit]
+      ConditionEnvironment=NIRI_SOCKET
+    '';
   };
 }
