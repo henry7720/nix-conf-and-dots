@@ -197,8 +197,9 @@
         audacious
         podman-compose
         distrobox
-        vscodium-fhs
+        # vscodium-fhs
         git
+        gh
         gcc
         gnumake # make
         clang
@@ -211,7 +212,8 @@
         uv
         nodejs # includes npm in nixpkgs
         jdk # jdk-openjdk
-        antigravity-cli
+        # antigravity-cli
+        antigravity-ide-fhs
         claude-code
       ];
     };
