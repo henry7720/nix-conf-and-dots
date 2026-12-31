@@ -1,5 +1,4 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
+# Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 {
@@ -58,13 +57,11 @@
       };
     };
 
-    # Use latest kernel
-    # kernelPackages = pkgs.linuxPackages_latest;
-
+    # Latest kernel: linuxPackages_latest;
     # keep LTS fallback if i ever want both
     # specialisation.lts-kernel.configuration.boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
 
-    #default old version
+    # default old version
     kernelPackages = pkgs.linuxPackages;
 
     # LOAD GPU DRIVER for encryption prompt to external monitors
@@ -101,12 +98,6 @@
     ];
   };
 
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
   # Enable networking
   networking = {
     hostName = "nixos-yoga"; # Define your hostname.
@@ -119,9 +110,6 @@
       # use fedora default local DNS caching resolver
       dns = "systemd-resolved";
     };
-
-    # explicitly enable firewall, even though it's default
-    firewall.enable = true;
   };
 
   # Select internationalisation properties.
@@ -130,7 +118,7 @@
       "zh_TW.UTF-8/UTF-8"
       "zh_CN.UTF-8/UTF-8"
     ];
-    # not necessary, but use to override if ever desired
+    # not necessary, but use to override per-case if ever desired
     # extraLocaleSettings = {
     #   LC_ADDRESS = "en_US.UTF-8";
     #   LC_IDENTIFICATION = "en_US.UTF-8";
@@ -193,6 +181,8 @@
 
     # Remove KDE PIM suite (akonadi, kmail/ktnef, kontact, merkuro)
     kde-pim.enable = false;
+
+    nix-ld.enable = true;
   };
 
   virtualisation = {
@@ -259,29 +249,16 @@
       ppdSupport = true;
     };
 
-    # disable greetd doodoo
-    # greetd = {
-    #   enable = true;
-    #   settings = {
-    #     default_session = {
-    #       # Launches tuigreet, shows the time, and sets Niri as the default command
-    #       # remove --cmd niri-session for multi-desktop, add --remember and --remember-user-session flags for extra user
-    #       command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session --time";
-    #       user = "greeter";
-    #     };
-    #   };
-    # };
-
     # enable systemd-resolved, disable multicastto avoid avahi conflict
     resolved = {
       enable = true;
-      settings.Resolve.MulticastDNS = false; # or "no" / "resolve"
+      settings.Resolve.MulticastDNS = false;
     };
 
     # match niri's default
     gnome.gnome-keyring.enable = true;
 
-    # for xfce
+    # for thunar
     tumbler.enable = true;
 
     gvfs.enable = true;
@@ -336,31 +313,13 @@
       qrca
     ];
 
+    # List packages installed in system profile.
+    # You can use https://search.nixos.org/ to find more packages (and options).
     systemPackages = with pkgs; [
       brightnessctl
       sbctl
     ];
   };
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment = {
-  #   systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-  #    brightnessctl
-  #    playerctl
-  #    swaylock
-  #    ntfs3g
-  #  ];
-  #};
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
 
   # List services that you want to enable:
 
@@ -373,28 +332,6 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
-
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
-  #
-  # Most users should NEVER change this value after the initial install, for any reason,
-  # even if you've upgraded your system to a new NixOS release.
-  #
-  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
-  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
-  # to actually do that.
-  #
-  # This value being lower than the current NixOS release does NOT mean your system is
-  # out of date, out of support, or vulnerable.
-  #
-  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-  # and migrated your data accordingly.
-  #
-  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
-
+  # DON'T CHANGE; READ DOCS: https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
+  system.stateVersion = "26.05";
 }

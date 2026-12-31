@@ -1,9 +1,7 @@
 { pkgs, inputs, ... }:
 
 {
-  # Use latest kernel
-  # kernelPackages = pkgs.linuxPackages_latest;
-
+  # Latest kernel: linuxPackages_latest;
   # keep LTS fallback if i ever want both
   # specialisation.lts-kernel.configuration.boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
 

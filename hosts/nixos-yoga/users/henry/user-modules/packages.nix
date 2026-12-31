@@ -23,24 +23,6 @@
       signal-desktop
       podman-compose
       nixfmt
-
-      # Compilers & Toolchains
-      #gcc
-      #gnumake           # make
-      #clang
-      #llvm
-      #gdb
-      #valgrind
-      #rustc
-      #cargo             # rust ecosystem
-
-      # Runtimes & Languages
-      #python3
-      #uv
-      #nodejs            # includes npm in nixpkgs
-      #jdk               # jdk-openjdk
-
-      # Media & Utilities
       ffmpeg-full
     ])
     # group kdePackages for cleanliness

@@ -1,5 +1,7 @@
 { pkgs, ... }:
+
 {
+  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."nina" = {
     isNormalUser = true;
     description = "Nina";
@@ -18,7 +20,6 @@
       audacious
       podman-compose
       distrobox
-      # vscodium-fhs
       git
       gh
       gcc
@@ -33,7 +34,6 @@
       uv
       nodejs # includes npm in nixpkgs
       jdk # jdk-openjdk
-      # antigravity-cli
       antigravity-ide-fhs
       claude-code
       pika-backup

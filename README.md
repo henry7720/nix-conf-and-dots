@@ -24,7 +24,8 @@ Configurations are split between reusable modules under [`shared-modules/`](shar
   * **[`servers/laptop.nix`](shared-modules/servers/laptop.nix):** Headless-laptop overrides ignoring lid switch events and disabling `sleep`, `suspend`, `hibernate`, and `hybrid-sleep` systemd targets.
   * **[`servers/packages.nix`](shared-modules/servers/packages.nix):** Shared Home Manager server packages (`curl`).
   * **[`servers/k3s/common.nix`](shared-modules/servers/k3s/common.nix):** Shared K3s HA server settings (`services.k3s` with `role = "server"`, `gracefulNodeShutdown.enable = true`, and `tokenFile = "/etc/rancher/k3s/token"`), Tailscale SSH (`extraSetFlags = [ "--ssh" ]`), and NixOS firewall rules (HTTP/HTTPS `80`/`443`, API `6443`, etcd `2379`–`2380`, kubelet `10250`, Flannel VXLAN/WireGuard UDP ports `8472`/`51820`–`51821`, trusted `cni0`/`flannel.1` interfaces, and pod/service CIDRs `10.42.0.0/16` & `10.43.0.0/16`).
-  * **[`servers/kubernetes-deployments/nginx.yaml`](shared-modules/servers/kubernetes-deployments/nginx.yaml):** Example Kubernetes deployment manifest.
+
+* **[`k8s-manifests/`](k8s-manifests/):** Kubernetes deployment manifests (e.g., [`nginx.yaml`](k8s-manifests/nginx.yaml)).
 
 * **[`hosts/nixos-yoga/`](hosts/nixos-yoga/):** Primary multiuser workstation/laptop (`configuration.nix`, `hardware-configuration.nix`, and per-user configs under `users/`):
   * **[`users/henry/`](hosts/nixos-yoga/users/henry/):** Declarative admin account — `henry.nix` (NixOS user definition), `home.nix` (Home Manager entrypoint), `user-modules/` (`desktop.nix`, `theming.nix`, `programs.nix`, `packages.nix`), and `dotfiles/`.

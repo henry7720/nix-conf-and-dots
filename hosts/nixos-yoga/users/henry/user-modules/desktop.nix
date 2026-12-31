@@ -16,9 +16,6 @@ in
     # prompt for passwords graphically
     hyprpolkitagent.enable = true;
 
-    # (optional) for player control via bluetooth stuff
-    # playerctld.enable = true;
-
     mako = {
       enable = true;
       settings = {
@@ -136,24 +133,6 @@ in
     };
   };
 
-  # wayland.windowManager.niri.enable = true;
-  #   xdg.portal = {
-  #     enable = true;
-  #     extraPortals = with pkgs; [
-  #       xdg-desktop-portal-gtk
-  #       xdg-desktop-portal-gnome
-  #     ];
-  #     config = {
-  #       niri = {
-  #         default = [ "gtk" ];
-  #         "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
-  #         "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
-  #         "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
-  #         "org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
-  #       };
-  #     };
-  #   };
-
   xfconf.settings = {
     thunar = {
       "last-view" = "ThunarDetailsView";
@@ -213,12 +192,10 @@ in
   };
 
   xdg.configFile = {
-    #"mako/config".source = ../dotfiles/mako/config;
     "waybar".source = symlink "${fullDotfilesDir}/waybar";
     "Thunar/uca.xml".source = ../dotfiles/Thunar/uca.xml;
     "xdg-terminals.list".text = "kitty.desktop";
     "niri".source = symlink "${fullDotfilesDir}/niri";
-    # "rofi".source = symlink "${fullDotfilesDir}/rofi";
     "arch-dev".source = symlink "${fullDotfilesDir}/arch-dev";
     "fcitx5".source = symlink "${fullDotfilesDir}/fcitx5";
     "pika-backup".source = symlink "${fullDotfilesDir}/pika-backup";

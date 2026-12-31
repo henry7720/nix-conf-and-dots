@@ -46,12 +46,13 @@
     defaultLocale = "en_US.UTF-8";
   };
 
-  programs.nix-ld.enable = true;
-
   # setup zram, defaults 50% memory and zstd are good
   zramSwap.enable = true;
 
   systemd.oomd.enable = true;
+
+  # explicitly enable despite being default
+  networking.firewall.enable = true;
 
   services.tailscale.enable = true;
 
