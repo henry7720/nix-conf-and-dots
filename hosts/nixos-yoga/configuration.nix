@@ -14,6 +14,10 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ../../shared-modules/common.nix
+
+    # users
+    ./users/henry/henry.nix
+    ./users/nina.nix
     # ADD k3s TEMPORARY BELOW:
     ../../shared-modules/servers/k3s/common.nix
   ];
@@ -164,61 +168,6 @@
     jigmo
   ];
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users = {
-    "henry" = {
-      isNormalUser = true;
-      description = "Henry";
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-        "cdrom"
-        "libvirtd"
-        "scanner"
-        "lp"
-      ];
-    };
-
-    "nina" = {
-      isNormalUser = true;
-      description = "Nina";
-      extraGroups = [
-        "networkmanager"
-        "cdrom"
-        "scanner"
-        "lp"
-      ];
-      packages = with pkgs; [
-        vlc
-        libreoffice-qt
-        firefox
-        ungoogled-chromium
-        qalculate-qt
-        audacious
-        podman-compose
-        distrobox
-        # vscodium-fhs
-        git
-        gh
-        gcc
-        gnumake # make
-        clang
-        llvm
-        gdb
-        valgrind
-        rustc
-        cargo # rust ecosystem
-        python3
-        uv
-        nodejs # includes npm in nixpkgs
-        jdk # jdk-openjdk
-        # antigravity-cli
-        antigravity-ide-fhs
-        claude-code
-      ];
-    };
-  };
-
   programs = {
     niri = {
       enable = true;
@@ -302,7 +251,8 @@
       HandleLidSwitchExternalPower = "ignore";
     };
 
-    displayManager.defaultSession = lib.mkForce "niri";
+    # prevent fighting
+    displayManager.defaultSession = lib.mkForce "plasma";
 
     tuned = {
       enable = true;
@@ -347,7 +297,7 @@
     fwupd.enable = true;
 
     ipp-usb.enable = true;
-    #sudo firintd-enroll henry
+    #sudo fprintd-enroll henry
     fprintd.enable = true;
 
     avahi = {

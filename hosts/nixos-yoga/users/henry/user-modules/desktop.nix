@@ -8,7 +8,7 @@
 let
   homeDir = config.home.homeDirectory;
   hostName = osConfig.networking.hostName or config.networking.hostName;
-  fullDotfilesDir = "${homeDir}/nixos/hosts/${hostName}/dotfiles";
+  fullDotfilesDir = "${homeDir}/nixos/hosts/${hostName}/users/${config.home.username}/dotfiles";
   symlink = config.lib.file.mkOutOfStoreSymlink;
 in
 {

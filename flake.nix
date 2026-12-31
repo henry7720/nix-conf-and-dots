@@ -62,7 +62,7 @@
                 backupFileExtension = "bak";
                 useUserPackages = true;
                 # extraSpecialArgs = { inherit inputs; };
-                users.henry = ./hosts/nixos-yoga/home.nix;
+                users.henry = ./hosts/nixos-yoga/users/henry/home.nix;
                 # sharedModules = [ nix-flatpak.homeManagerModules.nix-flatpak ];
                 sharedModules = [ plasma-manager.homeModules.plasma-manager ];
               };

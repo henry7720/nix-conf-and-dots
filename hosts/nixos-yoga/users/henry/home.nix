@@ -2,8 +2,8 @@
 
 {
   imports = [
-    ../../shared-modules/packages.nix
-    ../../shared-modules/programs.nix
+    ../../../../shared-modules/packages.nix
+    ../../../../shared-modules/programs.nix
     ./user-modules/packages.nix
     ./user-modules/theming.nix
     ./user-modules/desktop.nix
