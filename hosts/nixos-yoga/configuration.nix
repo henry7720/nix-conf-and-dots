@@ -197,6 +197,22 @@
         audacious
         podman-compose
         distrobox
+        vscodium-fhs
+        git
+        gcc
+        gnumake # make
+        clang
+        llvm
+        gdb
+        valgrind
+        rustc
+        cargo # rust ecosystem
+        python3
+        uv
+        nodejs # includes npm in nixpkgs
+        jdk # jdk-openjdk
+        antigravity-cli
+        claude-code
       ];
     };
   };
@@ -291,8 +307,8 @@
     #   settings = {
     #     default_session = {
     #       # Launches tuigreet, shows the time, and sets Niri as the default command
-    #       # --cmd niri-session, --remember* flags for extra user
-    #       command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-user-session";
+    #       # remove --cmd niri-session for multi-desktop, add --remember and --remember-user-session flags for extra user
+    #       command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session --time";
     #       user = "greeter";
     #     };
     #   };
