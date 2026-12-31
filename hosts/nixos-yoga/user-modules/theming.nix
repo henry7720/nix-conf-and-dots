@@ -44,7 +44,7 @@ in
         "file://${homeDir}/nixos"
         "file://${homeDir}/Videos"
         "file://${homeDir}/Music"
-        "file://${homeDir}/Documents/tOSU"
+        # "file://${homeDir}/Documents/tOSU"
       ];
     };
   };
@@ -59,46 +59,87 @@ in
 
   qt = {
     enable = true;
-    platformTheme.name = "qtct";
-    qt6ctSettings = {
-      Appearance = {
-        color_scheme_path = "${homeDir}/.config/qt6ct/style-colors.conf";
-        custom_palette = true;
-        icon_theme = "Papirus-Dark";
-        standard_dialogs = "default";
-        style = "Breeze";
-      };
-      Fonts = {
-        fixed = "\"JetBrainsMonoNL Nerd Font,10\"";
-        general = "\"Noto Sans,10\"";
-      };
-      Troubleshooting = {
-        force_raster_widgets = 1;
-      };
-    };
-    qt5ctSettings = config.qt.qt6ctSettings;
+    platformTheme.name = "kde";
   };
 
-  xdg.configFile = {
-    "kdeglobals" = {
-      force = true;
-      source = pkgs.concatText "kdeglobals" [
-        "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors"
-        (pkgs.writeText "kdeglobals-extra" ''
+  programs.plasma = {
+    enable = true;
 
-          [Icons]
-          Theme=Papirus-Dark
-
-          [KDE]
-          LookAndFeelPackage=org.kde.breezedark.desktop
-          widgetStyle=Breeze
-
-          [UiSettings]
-          ColorScheme=BreezeDark
-        '')
-      ];
+    fonts = {
+      general = {
+        family = "Noto Sans";
+        pointSize = 10;
+      };
+      fixedWidth = {
+        family = "JetBrainsMonoNL Nerd Font";
+        pointSize = 10;
+      };
     };
 
-    "qt6ct/style-colors.conf".source = ../dotfiles/qtct/style-colors.conf;
+    workspace = {
+      lookAndFeel = "org.kde.breezedark.desktop";
+      colorScheme = "BreezeDark";
+      widgetStyle = "Breeze";
+      iconTheme = "Papirus-Dark";
+      wallpaper = ../dotfiles/niri/Chicago.jpg;
+      cursor = {
+        theme = "Adwaita";
+        size = 24;
+      };
+    };
+
+    input = {
+      keyboard.options = [ "caps:ctrl_modifier" ];
+
+      touchpads = [
+        {
+          enable = true;
+          name = "ELAN06FA:00 04F3:327E Touchpad";
+          vendorId = "04f3";
+          productId = "327e";
+          tapToClick = true;
+          tapAndDrag = false;
+          rightClickMethod = "twoFingers";
+          naturalScroll = true;
+          scrollSpeed = 0.38;
+          pointerSpeed = 0.2;
+          scrollMethod = "twoFingers";
+        }
+      ];
+
+    };
+
+    shortcuts = {
+      kwin = {
+        "Edit Tiles" = [ ];
+        "Overview" = "Meta+W";
+        "Window Close" = [
+          "Meta+Q"
+          "Alt+F4"
+        ];
+      };
+      plasmashell = {
+        "manage activities" = [ ];
+      };
+    };
+
+    hotkeys.commands.launch-kitty = {
+      name = "Launch Kitty";
+      key = "Meta+T";
+      command = "kitty";
+    };
+
+    krunner.shortcuts.launch = "Meta+Space";
+
+    kscreenlocker.appearance.wallpaper = ../dotfiles/niri/Chicago.jpg;
+
+    session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
+
+    configFile = {
+      # Disable Plasma 6's default top-left Overview hot corner
+      kwinrc.Effect-overview.BorderActivate = 9;
+      # Match Niri's screenshot-path (plasma-manager's spectacle module only covers shortcuts)
+      spectaclerc.ImageSave.imageSaveLocation = "file://${homeDir}/Pictures/Screenshots";
+    };
   };
 }
