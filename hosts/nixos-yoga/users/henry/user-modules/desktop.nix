@@ -21,7 +21,7 @@ let
         config.programs.swaylock.package
       ];
       text = ''
-        pgrep -x swaylock >/dev/null || swaylock -f --scaling fill -i "${homeDir}/.config/niri/Chicago.jpg"
+        pgrep -U "$UID" -x swaylock >/dev/null || swaylock -f --scaling fill -i "${../dotfiles/niri/Chicago.jpg}"
       '';
     }
   }/bin/niri-lock";
