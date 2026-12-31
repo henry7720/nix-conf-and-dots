@@ -77,7 +77,7 @@ in
     };
 
     workspace = {
-      lookAndFeel = "org.kde.breezedark.desktop";
+      theme = "default";
       colorScheme = "BreezeDark";
       widgetStyle = "Breeze";
       iconTheme = "Papirus-Dark";
@@ -86,6 +86,21 @@ in
         theme = "Adwaita";
         size = 24;
       };
+      windowDecorations = {
+        library = "org.kde.breeze";
+        theme = "Breeze";
+      };
+      splashScreen.theme = "None";
+    };
+
+    # plasma-manager has no built-in accentColor option; run after apply_themes (priority 1)
+    # runAlways prevents apply_themes re-runs from wiping the accent color
+    startup.startupScript.apply-accent-color = {
+      text = ''
+        plasma-apply-colorscheme --accent-color '#7e57c2' BreezeDark
+      '';
+      priority = 2;
+      runAlways = true;
     };
 
     input = {
@@ -127,6 +142,12 @@ in
       name = "Launch Kitty";
       key = "Meta+T";
       command = "kitty";
+    };
+
+    hotkeys.commands.launch-firefox = {
+      name = "Launch Firefox";
+      key = "Meta+Z";
+      command = "firefox";
     };
 
     krunner.shortcuts.launch = "Meta+Space";
