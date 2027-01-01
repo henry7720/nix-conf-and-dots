@@ -19,7 +19,7 @@
       # Kept per-user to avoid polluting system PATH for direnv/Distrobox workflows
       python3
       uv
-      antigravity-ide-fhs
+      vscodium-fhs
       claude-code
     ];
   };
