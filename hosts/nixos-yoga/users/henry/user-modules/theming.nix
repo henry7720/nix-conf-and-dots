@@ -36,7 +36,6 @@ in
         "file://${homeDir}/nixos"
         "file://${homeDir}/Videos"
         "file://${homeDir}/Music"
-        # "file://${homeDir}/Documents/tOSU"
       ];
     };
   };
