@@ -73,7 +73,9 @@ in
       colorScheme = "BreezeDark";
       widgetStyle = "Breeze";
       iconTheme = "Papirus-Dark";
-      wallpaper = ../dotfiles/niri/Chicago.jpg;
+      # Interpolate to a string to preserve Nix store context (plasma-manager uses
+      # toString on wallpaper paths, which drops context and lets GC delete them).
+      wallpaper = "${../dotfiles/niri/Chicago.jpg}";
       cursor = {
         theme = "Adwaita";
         size = 24;
@@ -144,7 +146,7 @@ in
 
     krunner.shortcuts.launch = "Meta+Space";
 
-    kscreenlocker.appearance.wallpaper = ../dotfiles/niri/Chicago.jpg;
+    kscreenlocker.appearance.wallpaper = "${../dotfiles/niri/Chicago.jpg}";
 
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
